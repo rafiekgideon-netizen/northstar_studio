@@ -30,34 +30,34 @@
 
 .ws-segmented {
   display: inline-flex;
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-hairline);
-  border-radius: 10px;
+  background: var(--ns-surface-low);
+  border: 1px solid var(--ns-outline-variant);
+  border-radius: var(--ns-shape-full);
   padding: 2px;
   gap: 2px;
 }
 
 .ws-segmented button {
-  min-height: 32px;
-  min-width: auto;
-  padding: 4px 10px;
+  min-height: var(--ns-target);
+  min-width: var(--ns-target);
+  padding: 6px 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ns-shape-full);
   background: transparent;
-  color: var(--color-secondary);
-  font-size: 0.75rem;
-  font-weight: 600;
+  color: var(--ns-on-surface-variant);
+  font: var(--ns-type-label-md);
   white-space: nowrap;
 }
 
 .ws-segmented button[aria-pressed='true'] {
-  background: var(--color-selected);
-  color: var(--color-ink);
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  font-weight: 700;
 }
 
 .ws-refresh {
-  min-height: 36px;
-  min-width: 36px;
+  min-height: var(--ns-target);
+  min-width: var(--ns-target);
 }
 
 .ws-spin {
@@ -71,6 +71,7 @@
 .ws-meta {
   margin: 0;
   font-size: 0.75rem;
+  color: var(--ns-on-surface-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -83,14 +84,14 @@
 .ws-search svg {
   position: absolute;
   left: 12px;
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   pointer-events: none;
 }
 
 .ws-search input {
-  padding-left: 36px !important;
-  min-height: 40px !important;
-  font-size: 0.875rem !important;
+  padding-left: 38px;
+  min-height: var(--ns-target);
+  font-size: 0.875rem;
 }
 
 .ws-list {
@@ -101,7 +102,7 @@
 }
 
 .ws-item {
-  border-top: 1px solid var(--color-hairline);
+  border-top: 1px solid var(--ns-hairline);
   padding-block: 10px;
   display: grid;
   gap: 4px;
@@ -115,7 +116,7 @@
 }
 
 .ws-item-title {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.35;
@@ -127,7 +128,7 @@
 }
 
 .ws-item-time {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   font-size: 0.75rem;
   white-space: nowrap;
   flex-shrink: 0;
@@ -157,11 +158,11 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
-  min-height: auto;
+  min-height: var(--ns-target);
   min-width: auto;
 }
 
@@ -172,9 +173,10 @@
   display: grid;
   gap: 4px;
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--ns-target);
+  padding-block: 4px;
   text-align: left;
-  border-radius: 8px;
+  border-radius: var(--ns-shape-sm);
 }
 
 .ws-mail-toggle:focus-visible {
@@ -198,8 +200,8 @@
 }
 
 .ws-mail-body {
-  background: var(--color-surface-2);
-  border-radius: var(--radius-key);
+  background: var(--ns-surface-default);
+  border-radius: var(--ns-shape-md);
   padding: 12px;
   display: grid;
   gap: 6px;
@@ -214,7 +216,7 @@
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-height: 220px;
@@ -229,8 +231,8 @@
 
 .ws-skeleton-row {
   height: 42px;
-  border-radius: var(--radius-key);
-  background: linear-gradient(90deg, var(--color-surface-2) 25%, var(--color-selected) 50%, var(--color-surface-2) 75%);
+  border-radius: var(--ns-shape-md);
+  background: linear-gradient(90deg, var(--ns-surface-default) 25%, var(--ns-surface-high) 50%, var(--ns-surface-default) 75%);
   background-size: 200% 100%;
   animation: ns-shimmer 1.4s ease-in-out infinite;
 }
@@ -249,9 +251,9 @@
 }
 
 .ws-triage-btn {
-  min-height: 34px !important;
-  padding: 4px 10px !important;
-  font-size: 0.75rem !important;
+  min-height: var(--ns-target);
+  padding: 6px 14px;
+  font: var(--ns-type-label-md);
   white-space: nowrap;
 }
 
@@ -259,21 +261,21 @@
   display: grid;
   gap: 8px;
   padding: 12px;
-  border-radius: var(--radius-key);
-  border: 1px solid var(--color-line);
-  background: var(--color-surface-1);
+  border-radius: var(--ns-shape-md);
+  border: 1px solid var(--ns-outline-variant);
+  background: var(--ns-surface-low);
 }
 
 .ws-triage-heading {
   font-size: 0.8125rem;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 
 .ws-ai-summary {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 
 .ws-ai-ok {
@@ -282,34 +284,30 @@
   align-items: center;
   gap: 6px;
   font-size: 0.875rem;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font-weight: 500;
 }
 
 .ws-inline-dismiss {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 3px;
   margin-inline-start: auto;
   border: 0;
   background: transparent;
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   font-size: 0.75rem;
-  min-height: auto;
-  min-width: auto;
-  padding: 2px 4px;
+  min-height: var(--ns-target);
+  min-width: var(--ns-target);
+  padding: 4px 8px;
+  border-radius: var(--ns-shape-sm);
   cursor: pointer;
 }
 
 .ws-inline-dismiss:hover {
-  color: var(--color-ink);
-}
-
-.ai-capture-preview {
-  display: grid;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-hairline);
+  color: var(--ns-on-surface);
+  background: var(--ns-surface-default);
 }
 
 .ai-insights-panel {
@@ -335,7 +333,7 @@
   margin: 0;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 
 .ai-insights-col p,
@@ -343,7 +341,7 @@
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 
 .ai-insights-col ul {
@@ -356,6 +354,23 @@
 .ai-status-text {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-spin,
+  .ws-skeleton-row {
+    animation: none !important;
+  }
+  .ws-skeleton-row {
+    background: var(--ns-surface-default);
+  }
+}
+
+@media (forced-colors: active) {
+  .ws-segmented button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 

@@ -114,7 +114,7 @@
   line-height: 1.43;
 }
 .client-row b {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .week-meter {
   display: grid;
@@ -291,7 +291,7 @@
   border-color: var(--ns-outline);
 }
 .days button span {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   font-size: 0.875rem;
 }
 .days button b {
@@ -324,10 +324,10 @@
 }
 .brief > button > span:first-child {
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .brief > button > span {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   overflow-wrap: anywhere;
 }
 .brief-count {
@@ -336,7 +336,7 @@
 .brief-line {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--ns-outline-variant);
   padding-bottom: 12px;
   gap: 8px;
 }
@@ -432,26 +432,26 @@
   box-shadow: none;
   font-size: .875rem;
   font-weight: 500;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
-.today-heading .arrange-open.btn:hover { background: var(--color-surface-2); }
+.today-heading .arrange-open.btn:hover { background: var(--ns-surface-default); }
 .da-actions .da-item[data-next='true'] {
   background: var(--color-selected);
-  border-radius: var(--radius-key);
+  border-radius: var(--ns-shape-md);
   border-color: transparent;
-  box-shadow: var(--edge-lit);
+  box-shadow: none;
 }
 .da-actions .da-item[data-next='true'] + .da-item { border-color: transparent; }
 .da-actions .da-item[data-next='true'] .da-play .lucide-circle-play {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   fill: none;
   stroke-width: 2.25;
 }
 .da-actions .da-item[data-next='true'] .da-play .lucide-circle-play path { fill: currentColor; }
 
-.today .quick > .btn { min-block-size: var(--hit); }
+.today .quick > .btn { min-block-size: var(--ns-target); }
 @container metric (max-width: 18rem) {
-  .week-numbers > span { color: var(--color-secondary); }
+  .week-numbers > span { color: var(--ns-on-surface-variant); }
 }
 
 /* The two independent totals share baselines, even when the next row wraps. */
@@ -459,10 +459,10 @@
 .today .score-detail { margin-bottom: 4px; }
 .today .client-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 4px; }
 .today .client-row b { font-variant-numeric: tabular-nums; }
-.brief-line[data-next='true'] .mono { color: var(--color-ink); }
-.brief-line:not([data-next='true']) .mono { color: var(--color-secondary); }
+.brief-line[data-next='true'] .mono { color: var(--ns-on-surface); }
+.brief-line:not([data-next='true']) .mono { color: var(--ns-on-surface-variant); }
 .brief-item > .muted { font-size: .875rem; }
-.brief > button > .between:nth-child(2) { align-items: baseline; color: var(--color-ink); }
+.brief > button > .between:nth-child(2) { align-items: baseline; color: var(--ns-on-surface); }
 @container today (min-width: 44rem) {
   .today-grid > [data-section='quick']:nth-child(odd) .quick {
     max-width: calc((100% - var(--gap)) * 7 / 12);

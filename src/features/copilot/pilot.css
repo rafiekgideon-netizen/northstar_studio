@@ -25,9 +25,9 @@
 }
 .pilot .btn:disabled {
   opacity: 1;
-  background: var(--color-surface-2);
-  color: var(--color-muted);
-  border-color: var(--color-line);
+  background: var(--ns-surface-default);
+  color: var(--ns-on-surface-muted);
+  border-color: var(--ns-outline-variant);
   box-shadow: none;
 }
 .pilot-actions,
@@ -75,26 +75,26 @@
 .pilot-tabs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-  padding: var(--inset);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-key);
+  padding: 4px;
+  background: var(--ns-surface-low);
+  border: 1px solid var(--ns-outline-variant);
+  border-radius: var(--ns-shape-xl);
   gap: 4px;
 }
 .pilot-tabs button {
   font: var(--key-label);
-  padding: 8px 4px;
-  border-radius: var(--radius-detail);
-  color: var(--color-muted);
-  min-height: var(--hit);
+  padding: 8px 6px;
+  border-radius: var(--ns-shape-full);
+  color: var(--ns-on-surface-muted);
+  min-height: var(--ns-target);
   border: 1px solid transparent;
-  transition: background-color var(--duration-tab) var(--ease-relay);
+  transition: background-color var(--ns-dur-std) var(--ns-ease-standard);
 }
 .pilot-tabs button[aria-pressed='true'] {
-  border-color: var(--color-control);
-  background: var(--color-selected);
-  box-shadow: var(--edge-lit);
-  color: var(--color-ink);
+  border-color: transparent;
+  background: var(--ns-secondary-container);
+  box-shadow: none;
+  color: var(--ns-on-secondary-container);
 }
 .pilot .pilot-scope {
   display: flex;
@@ -154,14 +154,15 @@
 }
 .pilot-card {
   padding: var(--panel-pad);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--edge-lit);
+  background: var(--ns-surface-low);
+  border: 1px solid var(--ns-hairline);
+  border-radius: var(--ns-shape-lg);
+  box-shadow: none;
 }
 .pilot-card[data-selected='true'] {
-  background: var(--color-selected);
-  border-color: var(--color-control);
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  border-color: var(--ns-secondary);
 }
 .pilot-review { gap: 8px; }
 .pilot-source { border-bottom: var(--rule); }
@@ -273,8 +274,8 @@
 }
 .pilot-footer {
   padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
-  background: var(--color-surface-3);
-  border-top: 1px solid var(--color-line);
+  background: var(--ns-surface-high);
+  border-top: 1px solid var(--ns-outline-variant);
 }
 /* The in-sheet receipt is the sole announcement. Undo remains available on return. */
 body:has(.pilot-success) .live .toast {
@@ -302,12 +303,12 @@ body:has(.pilot-success) .live .toast {
   }
 }
 @media (hover: hover) {
-  .pilot :is(.pilot-receipt, .pilot-candidate, .pilot-examples button, .pilot-tabs button):hover {
-    background: var(--color-selected);
-    color: var(--color-ink);
+  .pilot :is(.pilot-receipt, .pilot-candidate, .pilot-examples button, .pilot-tabs button:not([aria-pressed='true'])):hover {
+    background: var(--ns-surface-default);
+    color: var(--ns-on-surface);
   }
   .pilot-edit:hover {
-    color: var(--color-ink);
+    color: var(--ns-on-surface);
     text-decoration: underline;
   }
 }
@@ -382,7 +383,7 @@ body:has(.pilot-success) .live .toast {
 
 .pilot-brief-summary {
   padding-top: 12px;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
   gap: 10px;
 }
 .pilot-brief-grid {
@@ -394,16 +395,16 @@ body:has(.pilot-success) .live .toast {
   display: grid;
   gap: 2px;
   padding-top: 8px;
-  border-top: 1px solid var(--color-hairline);
+  border-top: 1px solid var(--ns-hairline);
 }
 .pilot-brief-grid dt {
   font: var(--metric);
   font-size: 0.75rem;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .pilot-brief-grid dd {
   margin: 0;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font-size: 0.9375rem;
   line-height: 1.45;
 }
@@ -417,6 +418,14 @@ body:has(.pilot-success) .live .toast {
   display: grid;
   gap: 4px;
   font-size: 0.9375rem;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
+}
+
+@media (forced-colors: active) {
+  .pilot-tabs button[aria-pressed='true'],
+  .pilot-card[data-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 

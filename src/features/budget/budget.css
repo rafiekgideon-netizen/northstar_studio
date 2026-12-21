@@ -74,11 +74,12 @@
 .bu-actions > * {
   min-width: 0;
 }
-.btn.bu-primary,
-.btn.bu-primary:enabled:hover {
-  background: var(--color-teal);
-  color: var(--color-on-accent);
-  border-color: var(--color-budget);
+.btn.bu-primary {
+  background: var(--ns-secondary);
+  color: var(--ns-on-secondary);
+  border-color: transparent;
+  border-radius: var(--ns-shape-full);
+  box-shadow: none;
 }
 .bu-hero-main,
 .bu-callout {
@@ -108,7 +109,7 @@
 }
 .bu-month select {
   font: var(--metric);
-  background: var(--color-void);
+  background: var(--ns-surface);
   border-color: transparent;
   padding: 4px 8px;
   width: auto;
@@ -379,11 +380,11 @@
   .bu-tabs button[aria-pressed='false']:hover,
   .bu-slots button[aria-pressed='false']:hover,
   .bu-hero-main:hover {
-    background: var(--color-selected);
-    border-radius: 6px;
+    background: var(--ns-surface-default);
+    border-radius: var(--ns-shape-sm);
   }
   .btn.bu-primary:enabled:hover {
-    background: color-mix(in srgb, var(--color-teal) 88%, var(--color-inverse));
+    background: color-mix(in srgb, var(--ns-secondary), var(--ns-on-secondary) calc(var(--ns-state-hover) * 100%));
   }
 }
 @container budget (min-width:54rem) {

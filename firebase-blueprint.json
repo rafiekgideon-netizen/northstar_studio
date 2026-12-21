@@ -126,7 +126,7 @@
         },
         "sectionKey": {
           "type": "string",
-          "enum": ["finance", "layouts", "reviewPlans", "budgetMeta"]
+          "enum": ["finance", "layouts", "reviewPlans", "budgetMeta", "aiConfig"]
         },
         "payload": {
           "type": "object"

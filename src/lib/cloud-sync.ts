@@ -93,6 +93,11 @@ function sanitizeId(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_\-:.]/g, '_').slice(0, 96) || 'item'
 }
 
+function safeTimeZone(): string {
+  const tz = deviceTimeZone().trim().slice(0, 64)
+  return tz || 'UTC'
+}
+
 export async function ensureUserProfile(
   uid: string,
   meta: { email?: string | null; displayName?: string | null; theme: 'dark' | 'light'; haptics: boolean; capacity: number | null },
@@ -102,21 +107,28 @@ export async function ensureUserProfile(
   try {
     const snap = await getDoc(ref)
     if (snap.exists()) {
-      const data = snap.data() as CloudProfile
-      return data
+      return snap.data() as CloudProfile
     }
-    const profileData: Record<string, unknown> = {
-      ownerUid: uid,
-      theme: meta.theme,
-      haptics: meta.haptics,
-      timeZone: deviceTimeZone().slice(0, 64),
-      capacity: meta.capacity,
-      syncRevision: 0,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    }
-    if (meta.email) profileData.email = meta.email.slice(0, 320)
-    if (meta.displayName) profileData.displayName = meta.displayName.slice(0, 120)
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, path)
+  }
+
+  const timeZone = safeTimeZone()
+  const capacity = meta.capacity ?? null
+  const profileData: Record<string, unknown> = {
+    ownerUid: uid,
+    theme: meta.theme,
+    haptics: meta.haptics,
+    timeZone,
+    capacity,
+    syncRevision: 0,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  }
+  if (meta.email) profileData.email = meta.email.slice(0, 320)
+  if (meta.displayName) profileData.displayName = meta.displayName.slice(0, 120)
+
+  try {
     await setDoc(ref, profileData)
     return {
       ownerUid: uid,
@@ -124,12 +136,12 @@ export async function ensureUserProfile(
       displayName: meta.displayName ?? undefined,
       theme: meta.theme,
       haptics: meta.haptics,
-      timeZone: deviceTimeZone().slice(0, 64),
-      capacity: meta.capacity,
+      timeZone,
+      capacity,
       syncRevision: 0,
     }
   } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, path)
+    handleFirestoreError(error, OperationType.CREATE, path)
   }
 }
 
@@ -139,18 +151,34 @@ export async function saveUserPreferences(
 ): Promise<void> {
   const path = `users/${uid}`
   const ref = doc(db, 'users', uid)
+  const timeZone = safeTimeZone()
+  const capacity = prefs.capacity ?? null
   try {
-    await setDoc(
-      ref,
-      {
+    const snap = await getDoc(ref)
+    if (snap.exists()) {
+      await setDoc(
+        ref,
+        {
+          theme: prefs.theme,
+          haptics: prefs.haptics,
+          timeZone,
+          capacity,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true },
+      )
+    } else {
+      await setDoc(ref, {
+        ownerUid: uid,
         theme: prefs.theme,
         haptics: prefs.haptics,
-        timeZone: deviceTimeZone().slice(0, 64),
-        capacity: prefs.capacity,
+        timeZone,
+        capacity,
+        syncRevision: 0,
+        createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
-      },
-      { merge: true },
-    )
+      })
+    }
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path)
   }
@@ -314,8 +342,8 @@ export async function pushCloudChanges(
       if (i + 400 >= ops.length) {
         batch.update(doc(db, 'users', uid), {
           syncRevision: nextSyncRevision,
-          timeZone: deviceTimeZone().slice(0, 64),
-          capacity: session.capacity,
+          timeZone: safeTimeZone(),
+          capacity: session.capacity ?? null,
           updatedAt: serverTimestamp(),
         })
       }
@@ -332,6 +360,7 @@ export function subscribeProfileRevision(
   uid: string,
   onRevision: (profile: CloudProfile) => void,
 ): Unsubscribe {
+  const path = `users/${uid}`
   return onSnapshot(
     doc(db, 'users', uid),
     (snap) => {
@@ -339,7 +368,11 @@ export function subscribeProfileRevision(
       onRevision(snap.data() as CloudProfile)
     },
     (error) => {
-      console.error('Profile listener error:', error)
+      try {
+        handleFirestoreError(error, OperationType.GET, path)
+      } catch {
+        // Structured error already logged by handleFirestoreError; avoid uncaught snapshot exception.
+      }
     },
   )
 }

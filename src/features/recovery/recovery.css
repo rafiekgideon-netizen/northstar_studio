@@ -10,17 +10,17 @@
   font-variant-numeric: tabular-nums;
 }
 .ns-recovery > [role='status'] {
-  background: var(--color-surface-2);
-  border-radius: var(--radius-key);
+  background: var(--ns-surface-default);
+  border-radius: var(--ns-shape-md);
   padding: var(--gap);
 }
 .ns-recovery-counts > div {
   flex-wrap: wrap;
   padding-block: 8px;
-  border-bottom: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--ns-hairline);
 }
 .ns-recovery-counts dt {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .ns-recovery-counts dd {
   margin-inline-start: auto;
@@ -32,17 +32,17 @@
 .ns-recovery input[type='file'] {
   padding: 0;
   font-size: .875rem;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .ns-recovery input::file-selector-button {
-  min-height: var(--hit);
+  min-height: var(--ns-target);
   max-width: 100%;
   padding: 8px var(--gap);
   margin-right: var(--gap);
-  background: var(--color-selected);
-  color: var(--color-ink);
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
   font: var(--key-label);
-  border-right: 1px solid var(--color-control);
+  border-right: 1px solid var(--ns-outline-variant);
   white-space: normal;
   cursor: pointer;
 }
@@ -51,10 +51,10 @@
   cursor: default;
 }
 .ns-recovery > section > p:not(.error, .muted) {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .ns-recovery p strong {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .ns-checks summary {
   display: flex;
@@ -87,19 +87,19 @@
 }
 .ns-checks [data-status='Untested'],
 .ns-checks [data-status='Unsupported'] {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .ns-checks details[open] summary {
   font-weight: 700;
 }
 .ns-checks details .stack {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   padding-bottom: var(--gutter);
 }
 .ns-checks [data-status='Passed'] {
-  color: var(--color-positive);
+  color: var(--ns-success);
   font-weight: 400;
 }
 .ns-checks [data-status='Failed'] {
-  color: var(--color-negative);
+  color: var(--ns-error);
 }

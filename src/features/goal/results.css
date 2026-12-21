@@ -23,7 +23,7 @@
   text-align: left;
 }
 .res-row + .res-row {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
 }
 .ng-records .res-row {
   grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, max-content);
@@ -34,23 +34,23 @@
   align-content: center;
   text-transform: uppercase;
   font: var(--metric);
-  color: var(--color-muted);
-  border-right: 1px solid var(--color-line);
+  color: var(--ns-on-surface-muted);
+  border-right: 1px solid var(--ns-outline-variant);
 }
 .res-row time span {
   font-size: 1.125rem;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .res-row:focus-visible {
   outline-offset: -2px;
 }
 @media (hover: hover) {
   .res-row:hover {
-    background: var(--color-surface-2);
+    background: var(--ns-surface-default);
   }
 }
 .res-row:active {
-  background: var(--color-selected);
+  background: var(--ns-secondary-container);
 }
 .res-row > svg,
 .res-note,
@@ -58,7 +58,7 @@
 .res-name small,
 .res-event p,
 .res-preview span {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .res-name {
   font: var(--key-label);
@@ -110,13 +110,14 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 12px 0;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
 }
 .res-event.is-selected {
   padding: 12px;
   border-top-color: transparent;
-  background: var(--color-selected);
-  border-radius: var(--radius-key);
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  border-radius: var(--ns-shape-md);
 }
 .res-event .btn {
   justify-self: start;
@@ -135,17 +136,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
   padding-block: 12px 4px;
 }
 .res-order p {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .res-preview {
   padding: var(--gap);
-  background: var(--color-surface-2);
+  background: var(--ns-surface-default);
   border: 0;
-  border-radius: var(--radius-key);
+  border-radius: var(--ns-shape-md);
 }
 .res-preview > .res-pair + .res-pair {
   padding-top: 8px;
@@ -164,16 +165,16 @@
 }
 .res-change {
   padding-top: 8px;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
 }
 .res-change .res-pair {
   margin-top: 4px;
 }
 .res-proof {
-  border-block: 1px solid var(--color-line);
+  border-block: 1px solid var(--ns-outline-variant);
 }
 .res-check {
-  min-height: var(--hit);
+  min-height: var(--ns-target);
   cursor: pointer;
 }
 .res-columns {

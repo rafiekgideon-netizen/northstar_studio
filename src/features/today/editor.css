@@ -48,28 +48,24 @@
   display: flex;
   align-items: stretch;
   min-height: 60px;
-  color: var(--color-secondary);
-  border-radius: 12px;
-  background: var(--color-surface-1);
-  box-shadow:
-    inset 0 0 0 1px var(--color-edge),
-    inset 0 1px 0 var(--color-hairline);
+  color: var(--ns-on-surface-variant);
+  border-radius: var(--ns-shape-md);
+  background: var(--ns-surface-low);
+  box-shadow: inset 0 0 0 1px var(--ns-outline-variant);
 }
 
 .arrange-list li[data-active='true'] {
-  color: var(--color-ink);
-  background: var(--color-selected);
+  color: var(--ns-on-secondary-container);
+  background: var(--ns-secondary-container);
   font-weight: 700;
-  box-shadow:
-    inset 0 0 0 1px var(--color-muted),
-    inset 0 2px 0 var(--color-edge);
+  box-shadow: inset 0 0 0 1px var(--ns-secondary);
 }
 
 .arrange-list li[data-lifted] {
   z-index: 2;
   box-shadow:
-    0 8px 16px var(--color-overlay),
-    inset 0 0 0 1px var(--color-ink);
+    var(--ns-elev-2),
+    inset 0 0 0 1px var(--ns-on-surface);
 }
 
 .arrange-list[data-insertion] li:not([data-lifted]) {
@@ -336,10 +332,10 @@
 
 /* Section order is edited only for the captured day. Separate movement from commit. */
 .arrange-confirm { border-top: var(--rule); padding-top: 8px; }
-.arrange-list .arrange-grip { background: var(--color-hairline); }
-.arrange-list li[data-active='true'] .arrange-index { color: var(--color-ink); }
-.arrange-list li[data-active='true'] .arrange-grip { color: var(--color-ink); }
-.arrange-list li[data-active='true'] .arrange-name small { color: var(--color-secondary); }
+.arrange-list .arrange-grip { background: var(--ns-hairline); }
+.arrange-list li[data-active='true'] .arrange-index { color: var(--ns-on-secondary-container); }
+.arrange-list li[data-active='true'] .arrange-grip { color: var(--ns-on-secondary-container); }
+.arrange-list li[data-active='true'] .arrange-name small { color: var(--ns-on-secondary-container); }
 @media (hover: hover) {
-  .arrange-list .arrange-grip:hover { background: var(--color-line); }
+  .arrange-list .arrange-grip:hover { background: var(--ns-outline-variant); }
 }

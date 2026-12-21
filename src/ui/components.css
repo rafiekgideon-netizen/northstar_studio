@@ -90,22 +90,39 @@
 
 @media (hover: hover) and (pointer: fine) {
   .ns-button:enabled:hover {
-    filter: brightness(1.06);
+    background: color-mix(in srgb, var(--ns-primary), var(--ns-on-primary) calc(var(--ns-state-hover) * 100%));
   }
   .ns-button.ns-outlined:enabled:hover,
   .ns-button.ns-text:enabled:hover,
   .ns-button.ns-icon:enabled:hover {
-    filter: none;
-    background: var(--ns-surface-default);
+    background: color-mix(in srgb, transparent, var(--ns-on-surface) calc(var(--ns-state-hover) * 100%));
     color: var(--ns-on-surface);
   }
   .ns-button.ns-tonal:enabled:hover {
-    filter: brightness(1.08);
+    background: color-mix(in srgb, var(--ns-secondary-container), var(--ns-on-secondary-container) calc(var(--ns-state-hover) * 100%));
+  }
+  .ns-button.ns-danger:enabled:hover {
+    background: color-mix(in srgb, var(--ns-error-container), var(--ns-on-error-container) calc(var(--ns-state-hover) * 100%));
   }
 }
 
 .ns-button:enabled:active {
   transform: scale(0.98);
+  background: color-mix(in srgb, var(--ns-primary), var(--ns-on-primary) calc(var(--ns-state-press) * 100%));
+}
+
+.ns-button.ns-tonal:enabled:active {
+  background: color-mix(in srgb, var(--ns-secondary-container), var(--ns-on-secondary-container) calc(var(--ns-state-press) * 100%));
+}
+
+.ns-button.ns-danger:enabled:active {
+  background: color-mix(in srgb, var(--ns-error-container), var(--ns-on-error-container) calc(var(--ns-state-press) * 100%));
+}
+
+.ns-button.ns-outlined:enabled:active,
+.ns-button.ns-text:enabled:active,
+.ns-button.ns-icon:enabled:active {
+  background: color-mix(in srgb, transparent, var(--ns-on-surface) calc(var(--ns-state-press) * 100%));
 }
 
 /* --- Segmented Control (pressed-button group, not ARIA tabs) --- */

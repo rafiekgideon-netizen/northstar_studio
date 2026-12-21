@@ -86,33 +86,33 @@
   margin-inline: -12px;
 }
 .da-item + .da-item {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
 }
 .da-check,
 .da-play,
 .da-symbol,
 .da-more {
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: var(--ns-target);
+  height: var(--ns-target);
   place-items: center;
-  color: var(--color-secondary);
-  border-radius: 12px;
+  color: var(--ns-on-surface-variant);
+  border-radius: var(--ns-shape-md);
 }
 .da-check span {
   display: grid;
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 2px solid var(--color-muted);
+  border: 2px solid var(--ns-outline);
   border-radius: 6px;
   transition:
-    transform 100ms ease-out,
-    background-color 100ms ease-out;
+    transform var(--ns-dur-quick) var(--ns-ease-standard),
+    background-color var(--ns-dur-quick) var(--ns-ease-standard);
 }
 .da-check[aria-checked='true'] span {
-  background: var(--color-ink);
-  color: var(--color-inverse);
+  background: var(--ns-primary);
+  color: var(--ns-on-primary);
   border-color: transparent;
 }
 .da-check:not(:disabled):active span {
@@ -274,25 +274,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: var(--ns-target);
   padding: 6px;
-  border: 1px solid var(--color-edge);
-  border-radius: 12px;
-  background: var(--color-surface-1);
-  color: var(--color-secondary);
+  border: 1px solid var(--ns-outline-variant);
+  border-radius: var(--ns-shape-md);
+  background: var(--ns-surface-low);
+  color: var(--ns-on-surface-variant);
   font-size: 1rem;
   font-weight: 400;
   cursor: pointer;
 }
 .da-options label:has(:checked) {
-  background: var(--color-selected);
-  color: var(--color-ink);
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
   font-weight: 700;
-  border-color: var(--color-control);
-  box-shadow: inset 0 1px var(--color-edge);
+  border-color: var(--ns-secondary);
+  box-shadow: none;
 }
 .da-options label:has(:focus-visible) {
-  outline: 2px solid var(--color-ink);
+  outline: var(--ring);
   outline-offset: 2px;
 }
 .da-options label input {

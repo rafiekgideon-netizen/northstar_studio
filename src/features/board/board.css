@@ -32,7 +32,7 @@
 .vb-create input[hidden] { display: none; }
 .vb-create .icon-btn { flex: 0 0 var(--hit); }
 .vb-create .btn { padding-inline: 8px; }
-.vb-create .icon-btn { background-color: var(--color-surface-2); }
+.vb-create .icon-btn { background-color: var(--ns-surface-default); }
 @container vision (width < 22rem) {
   .vb-create:has(.vb-show-layers) {
     display: grid;
@@ -48,17 +48,17 @@
   display: flex;
   align-items: center;
   gap: 0;
-  border: var(--rule);
-  border-radius: var(--radius-key);
-  background: var(--color-surface-1);
+  border: 1px solid var(--ns-outline-variant);
+  border-radius: var(--ns-shape-md);
+  background: var(--ns-surface-low);
 }
 .vb-magnify { flex: 1 0 auto; }
 .vb-nudges { flex-wrap: wrap; }
 .vb-nudges button + button {
-  border-inline-start: var(--rule);
+  border-inline-start: 1px solid var(--ns-outline-variant);
   border-radius: 0;
 }
-.vb-magnify .icon-btn, .vb-nudges .icon-btn { color: var(--color-ink); }
+.vb-magnify .icon-btn, .vb-nudges .icon-btn { color: var(--ns-on-surface); }
 .vb-zoom .btn { padding-inline: 6px; }
 .vb-zoom .mono { min-width: 4ch; text-align: center; }
 .vb-zoom button[aria-pressed='true'] {
@@ -177,15 +177,15 @@
 .vb-grab:focus-visible { outline: 3px solid var(--color-inverse); outline-offset: -5px; }
 .vb-tray { min-width: 0; }
 .vb-layer-title { flex-wrap: wrap; }
-.vb-layer-title .mono { color: var(--color-secondary); }
+.vb-layer-title .mono { color: var(--ns-on-surface-variant); }
 .vb-layers h2 { scroll-margin-block: var(--gutter); }
 .vb-selected, .vb-layers {
   padding-block: var(--gap);
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
   gap: 8px;
 }
 .vb-text {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   white-space: pre-wrap;
   max-height: 8rem;
   overflow-y: auto;
@@ -265,19 +265,19 @@ dialog.sheet:has(.vb-fullscreen) .sheet-body {
   grid-template-columns: auto minmax(0,1fr) auto;
   gap: var(--gap);
   align-items: center;
-  border-block: 1px solid var(--color-line);
+  border-block: 1px solid var(--ns-outline-variant);
   padding-block: var(--gap);
   text-align: start;
 }
 .vb-month strong, .vb-month small { display: block; }
-.vb-month small { color: var(--color-muted); }
+.vb-month small { color: var(--ns-on-surface-muted); }
 .vb-thumb {
   display: grid;
   place-items: center;
   width: 72px;
   aspect-ratio: 1;
-  background: var(--color-surface-2);
-  color: var(--color-secondary);
+  background: var(--ns-surface-default);
+  color: var(--ns-on-surface-variant);
   border-radius: var(--radius-detail);
   overflow: hidden;
 }

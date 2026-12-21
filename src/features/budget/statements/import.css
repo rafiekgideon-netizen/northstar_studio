@@ -15,13 +15,13 @@
   outline: none;
 }
 .im-root :where(p:not(.error, .im-warning, .im-status), small) {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .im-root :where(.stack, .im-grid, .im-lines, .im-text) > * {
   min-width: 0;
 }
 .im-root progress {
-  accent-color: var(--color-budget);
+  accent-color: var(--ns-secondary);
 }
 .im-root progress {
   width: 100%;
@@ -43,7 +43,7 @@
 }
 .im-root .im-warning,
 .im-root small.im-warning {
-  color: var(--color-negative);
+  color: var(--ns-error);
 }
 .im-drop,
 .im-overview {
@@ -52,15 +52,15 @@
   gap: 12px;
 }
 .im-overview {
-  border-block: 1px solid var(--color-line);
+  border-block: 1px solid var(--ns-outline-variant);
   padding-block: 12px;
 }
 .im-drop {
   justify-items: center;
   text-align: center;
   padding: 16px;
-  border-radius: 12px;
-  border: 1px dashed var(--color-control);
+  border-radius: var(--ns-shape-md);
+  border: 1px dashed var(--ns-outline);
 }
 @media (hover: none), (pointer: coarse) {
   .im-drop-hint {
@@ -68,18 +68,18 @@
   }
   .im-drop {
     border: 0;
-    background: var(--color-surface-2);
+    background: var(--ns-surface-default);
   }
 }
 .im-notice .im-lifetime {
   display: block;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font-weight: 700;
   margin-top: 8px;
 }
 .im-drop[data-drag='true'] {
   border-color: var(--im-accent);
-  background: var(--color-selected);
+  background: var(--ns-secondary-container);
 }
 .im-drop svg,
 .im-notice svg,
@@ -95,7 +95,7 @@
   margin-top: 6px;
 }
 .im-overview:not([data-reconcile='balanced']) .im-status {
-  color: var(--color-negative);
+  color: var(--ns-error);
 }
 .im-notice,
 .im-status,
@@ -159,11 +159,11 @@
 }
 .im-trigger:hover,
 .im-root summary:hover {
-  background: var(--color-hairline);
+  background: var(--ns-surface-default);
 }
 .im-row[data-selected='true'] {
-  border-radius: 12px;
-  background: var(--color-selected);
+  border-radius: var(--ns-shape-md);
+  background: var(--ns-secondary-container);
 }
 .im-row .im-text {
   display: grid;
@@ -177,10 +177,10 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 12px;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .im-location span:last-child {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .im-merchant,
 .im-wrap,
@@ -208,7 +208,7 @@
   text-align: end;
 }
 .im-lines > * + * {
-  border-top: 1px solid var(--color-edge);
+  border-top: 1px solid var(--ns-outline-variant);
 }
 .im-lines > .between {
   padding-block: 12px;
@@ -219,10 +219,10 @@
 }
 .im-details > summary {
   line-height: 1.55;
-  min-height: 48px;
+  min-height: var(--ns-target);
   padding: 12px 4px;
   cursor: pointer;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font-weight: 700;
 }
 .im-details > summary::marker {

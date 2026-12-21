@@ -8,18 +8,18 @@
 }
 .rv p,
 .rv small {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 .rv .error {
-  color: var(--color-negative);
+  color: var(--ns-error);
 }
 .rv small {
   display: block;
   margin-top: 4px;
   font: var(--metric);
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .rv-identity {
   display: flex;
@@ -28,10 +28,10 @@
 }
 .rv-period {
   flex-wrap: wrap;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .rv-period strong {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .rv-link,
 .rv-choice {
@@ -40,7 +40,7 @@
   gap: 12px;
   align-items: center;
   text-align: left;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
   padding: 12px 0 0;
   cursor: pointer;
 }
@@ -82,7 +82,7 @@
 .rv-facts h3:not(:first-child),
 .rv-facts:not(.stack),
 .rv-decision {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
   padding-top: 12px;
 }
 .rv-facts h3:not(:first-child) {
@@ -95,7 +95,7 @@
   margin-right: 0;
 }
 .sheet-body .rv-facts:not(.stack) {
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--ns-outline-variant);
   padding-bottom: 16px;
 }
 .rv-columns {

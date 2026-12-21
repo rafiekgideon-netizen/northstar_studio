@@ -106,19 +106,19 @@
   display: block;
   margin-bottom: 8px;
   font: var(--metric);
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 .ng-under > strong {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .ng-momentum {
   padding-top: 12px;
   border-top: var(--ng-line);
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   font-size: 0.875rem;
 }
 .ng-momentum b {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .ng-pace {
   display: grid;
@@ -149,10 +149,10 @@
 }
 .ng-annual > div:first-child {
   font-size: 0.875rem;
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .ng-annual > div:first-child > :first-child {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font: var(--key-label);
 }
 
@@ -246,7 +246,7 @@
   border-color: var(--ns-hairline);
 }
 .ng-trajectory[data-metric='Clients'] {
-  --ng-actual: var(--color-ink);
+  --ng-actual: var(--ns-on-surface);
 }
 .ng-keys {
   display: flex;
@@ -425,19 +425,19 @@
   container: ng-form / inline-size;
 }
 .ng-form p {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   font-size: 0.875rem;
   line-height: 1.43;
 }
 .ng-form p.error {
-  color: var(--color-negative);
+  color: var(--ns-error);
 }
 .ng-form .ng-caption {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .ng-form .ng-details,
 .ng-box {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--ns-outline-variant);
 }
 .ng-box {
   padding-top: 12px;
@@ -454,24 +454,24 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
 .ng-box small {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .ng-estimate .mono {
   margin-inline-start: auto;
   text-align: end;
 }
 .ng-estimate strong.mono {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .ng-estimate .ng-caption {
   margin-top: 4px;
 }
 .ng-box.ng-change p:last-child {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
 }
 .ng-check {
   cursor: pointer;
-  min-height: var(--hit);
+  min-height: var(--ns-target);
 }
 .ng-details .ng-box {
   margin-top: 8px;
@@ -489,8 +489,8 @@
 @media (hover: hover) {
   .ng-chart button:not([aria-pressed='true']):hover,
   .ng-seg button:not([aria-pressed='true']):hover {
-    background-color: var(--color-surface-3);
-    color: var(--color-ink);
+    background-color: var(--ns-surface-default);
+    color: var(--ns-on-surface);
   }
 }
 @container goal (min-width: 50rem) {

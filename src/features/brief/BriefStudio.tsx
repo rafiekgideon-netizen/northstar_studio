@@ -271,15 +271,14 @@ export default function BriefStudio() {
                       Gmail inbox, revenue targets, and household budget.
                     </p>
                     <div>
-                      <button
-                        type="button"
-                        className="ns-button"
+                      <Button
+                        variant="filled"
                         disabled={generating}
                         onClick={() => void regenerateBrief()}
                       >
                         <Sparkles size={16} aria-hidden />
                         Generate first brief
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}
@@ -352,10 +351,10 @@ export default function BriefStudio() {
                 <div className="between bs-pane-header">
                   <h2 className="bs-section-heading">Recent briefs</h2>
                   {!!config.history.length && (
-                    <button type="button" className="btn ghost" onClick={clearHistory}>
+                    <Button variant="text" onClick={clearHistory}>
                       <Trash2 size={15} aria-hidden />
                       Clear history
-                    </button>
+                    </Button>
                   )}
                 </div>
                 {!config.history.length ? (
@@ -396,24 +395,22 @@ export default function BriefStudio() {
                 <div className="between bs-pane-header">
                   <h2 className="bs-section-heading">Live context snapshot</h2>
                   {calendar.needsReauth || gmail.needsReauth ? (
-                    <button
-                      type="button"
-                      className="btn"
+                    <Button
+                      variant="tonal"
                       disabled={reconnecting}
                       onClick={() => void reconnect()}
                     >
                       {reconnecting ? 'Reconnecting…' : 'Reconnect Google'}
-                    </button>
+                    </Button>
                   ) : (
-                    <button
-                      type="button"
-                      className="btn"
+                    <Button
+                      variant="outlined"
                       disabled={calendar.loading || gmail.loading}
                       onClick={() => void refreshAll()}
                     >
                       <RefreshCw size={15} className={calendar.loading || gmail.loading ? 'ns-spin' : ''} aria-hidden />
                       Refresh sources
-                    </button>
+                    </Button>
                   )}
                 </div>
                 <div className="bs-grounding-grid">
@@ -538,24 +535,22 @@ export default function BriefStudio() {
           <div className="bs-control-group bs-diag-group">
             <label>Gemini connection check</label>
             <div className="row bs-action-row">
-              <button
-                type="button"
-                className="btn"
+              <Button
+                variant="outlined"
                 disabled={testing}
                 onClick={() => void runConnectionTest()}
               >
                 <Activity size={16} className={testing ? 'ns-spin' : ''} aria-hidden />
                 {testing ? 'Testing…' : 'Test Gemini'}
-              </button>
-              <button
-                type="button"
-                className="btn ghost"
+              </Button>
+              <Button
+                variant="text"
                 disabled={generating}
                 onClick={() => void regenerateBrief()}
               >
                 <RefreshCw size={15} className={generating ? 'ns-spin' : ''} aria-hidden />
                 Run brief
-              </button>
+              </Button>
             </div>
             {testResult && (
               <div className="bs-test-result" role="status">
