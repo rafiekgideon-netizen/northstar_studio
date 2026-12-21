@@ -22,7 +22,12 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: 'npm run start -- -p 3200 -H 127.0.0.1',
+    command: 'npx tsx server.ts',
+    env: {
+      PORT: '3200',
+      HOST: '127.0.0.1',
+      NODE_ENV: 'development',
+    },
     url: 'http://127.0.0.1:3200',
     reuseExistingServer: false,
     timeout: 60000,

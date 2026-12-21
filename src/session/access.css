@@ -3,17 +3,18 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: max(env(safe-area-inset-top), 24px) var(--gutter) max(env(safe-area-inset-bottom), 32px);
-  background: var(--color-void);
+  padding: max(env(safe-area-inset-top), var(--ns-space-6)) var(--ns-gutter) max(env(safe-area-inset-bottom), var(--ns-space-8));
+  background: var(--ns-surface);
+  color: var(--ns-on-surface);
 }
 
 .auth-card {
   width: min(100%, 480px);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-sheet);
-  padding: 28px;
-  box-shadow: var(--edge-lit);
+  background: var(--ns-surface-low);
+  border: 1px solid var(--ns-outline-variant);
+  border-radius: var(--ns-shape-2xl);
+  padding: clamp(24px, 5vw, 32px);
+  box-shadow: var(--ns-elev-1);
   gap: 20px;
 }
 
@@ -24,12 +25,12 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--ns-hairline);
 }
 
 .auth-clock {
   font-size: 0.8125rem;
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -43,7 +44,7 @@
 
 .auth-lead {
   margin: 0;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   font-size: 0.9375rem;
   line-height: 1.55;
 }
@@ -62,7 +63,7 @@
   gap: 12px;
   align-items: start;
   padding-block: 10px;
-  border-top: 1px solid var(--color-hairline);
+  border-top: 1px solid var(--ns-hairline);
 }
 
 .auth-features li svg {
@@ -74,14 +75,14 @@
   display: block;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   line-height: 1.35;
 }
 
 .auth-features span {
   display: block;
   font-size: 0.8125rem;
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   line-height: 1.45;
   margin-top: 2px;
 }
@@ -96,8 +97,8 @@
 .auth-skeleton-block {
   width: 100%;
   height: 12px;
-  border-radius: var(--radius-detail);
-  background: linear-gradient(90deg, var(--color-surface-2) 25%, var(--color-selected) 50%, var(--color-surface-2) 75%);
+  border-radius: var(--ns-shape-sm);
+  background: linear-gradient(90deg, var(--ns-surface-default) 25%, var(--color-selected) 50%, var(--ns-surface-default) 75%);
   background-size: 200% 100%;
   animation: ns-shimmer 1.4s ease-in-out infinite;
 }
@@ -105,6 +106,13 @@
 @keyframes ns-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-skeleton-block {
+    animation: none;
+    background: var(--ns-surface-default);
+  }
 }
 
 .auth-footnote {
@@ -172,13 +180,13 @@
 }
 
 .account-notice {
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-key);
-  padding: 12px;
+  background: var(--ns-error-container);
+  border: 1px solid transparent;
+  border-radius: var(--ns-shape-md);
+  padding: 12px 14px;
   margin: 0;
   font-size: 0.875rem;
-  color: var(--color-ink);
+  color: var(--ns-on-error-container);
 }
 
 .settings .setting-summary {
@@ -211,7 +219,7 @@
   height: 40px;
   border-radius: 999px;
   object-fit: cover;
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--ns-hairline);
   flex-shrink: 0;
 }
 
@@ -219,8 +227,8 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: var(--color-selected);
-  color: var(--color-ink);
+  background: var(--ns-primary-container);
+  color: var(--ns-on-primary-container);
   display: grid;
   place-items: center;
   font: 700 0.875rem var(--font-display);
@@ -234,17 +242,15 @@
 }
 
 .settings .account-meta strong {
-  color: var(--color-ink);
+  color: var(--ns-on-surface);
   font-size: 0.9375rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .settings .account-meta span {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   font-size: 0.8125rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }

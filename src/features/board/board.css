@@ -61,10 +61,11 @@
 .vb-magnify .icon-btn, .vb-nudges .icon-btn { color: var(--color-ink); }
 .vb-zoom .btn { padding-inline: 6px; }
 .vb-zoom .mono { min-width: 4ch; text-align: center; }
-.vb-zoom button[aria-pressed=true] {
-  border-color: var(--color-control);
-  background: var(--color-selected);
-  color: var(--color-ink);
+.vb-zoom button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  font-weight: 600;
 }
 .vb-holder {
   width: min(100%, max(288px, 62dvh));
@@ -193,31 +194,30 @@
 .vb-layers ol { display: grid; gap: 4px; }
 .vb-layers li { min-width: 0; }
 .vb-layer {
-  min-height: var(--hit);
+  min-height: var(--ns-target);
   display: grid;
   width: 100%;
   grid-template-columns: 3ch auto minmax(0,1fr);
   gap: 12px;
   align-items: center;
   text-align: start;
-  padding: 8px;
-  border-radius: var(--radius-key);
+  padding: 8px 12px;
+  border-radius: var(--ns-shape-md);
   border: 1px solid transparent;
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
+}
+.vb-layer[aria-pressed='true'] {
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  font-weight: 600;
 }
 .vb-layer svg, .vb-tools svg { flex: none; }
-.vb-layer .mono { text-align: center; color: var(--color-secondary); }
+.vb-layer .mono { text-align: center; color: inherit; }
 .vb-layer span:last-child {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.vb-layer[aria-pressed=true] {
-  background: var(--color-selected);
-  border-color: var(--color-control);
-  color: var(--color-ink);
-  font-weight: 700;
 }
 .vb-retry { display: none; }
 .vb-workbench:has(.vb-missing svg) .vb-retry {
@@ -282,7 +282,15 @@ dialog.sheet:has(.vb-fullscreen) .sheet-body {
   overflow: hidden;
 }
 @media (hover:hover) {
-  .vb-layer:hover, .vb-month:hover { background: var(--color-surface-2); }
+  .vb-layer[aria-pressed='false']:hover, .vb-month:hover { background: var(--ns-surface-default); }
+}
+@media (forced-colors: active) {
+  .vb-layer[aria-pressed='true'],
+  .vb-zoom button[aria-pressed='true'] {
+    border: 1px solid ButtonText;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 @container vision (min-width: 680px) {
   .vb-create .vb-show-layers { display: none; }

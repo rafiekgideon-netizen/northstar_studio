@@ -28,6 +28,7 @@ import {
   reforecast,
   reviseTarget,
   snapshots,
+  targetForMonth,
   undoForecast,
   weeks,
   type Openings,
@@ -74,12 +75,14 @@ export default function Goal() {
   const { s } = usePlanner()
   const [track, setTrack] = useState<Track | null>(null)
   const [forecast, setForecast] = useState(false)
-  const [selected, setSelected] = useState(s.date.slice(0, 7) as MonthKey)
+  const [selected, setSelected] = useState<MonthKey>(
+    () => targetForMonth(s.data.monthlyTargets, s.date).month,
+  )
   const [editing, setEditing] = useState<MonthlyTarget | null>(null)
   const actual = replayGoal(s.data.goalResults, s.ownerId, s.today)
-  const annual = s.data.monthlyTargets[11]!
+  const annual = s.data.monthlyTargets[s.data.monthlyTargets.length - 1]!
   const rack = goalRack(actual, annual)
-  const current = s.data.monthlyTargets.find((t) => s.today.startsWith(t.month))!
+  const current = targetForMonth(s.data.monthlyTargets, s.today)
   // The calendar searches for slots on five-minute boundaries. Reuse the same
   // scan across ticks that cannot change availability, including background resumes.
   const {
@@ -347,8 +350,12 @@ function Trajectory({
   const [metric, setMetric] = useState<'MRR' | 'Clients'>('MRR')
   const mrr = metric === 'MRR'
   const points = snapshots(s)
-  const index = points.findIndex((t) => t.target.month === selected)
-  const { target: month, actual, partial } = points[index]
+  const activeTarget = targetForMonth(
+    points.map((p) => p.target),
+    selected,
+  )
+  const index = points.findIndex((t) => t.target.month === activeTarget.month)
+  const { target: month, actual, partial } = points[index]!
   const value = (p: Point, planned: boolean) =>
     planned
       ? mrr
@@ -488,7 +495,7 @@ function Trajectory({
                   key={p.target.month}
                   aria-label={label}
                   title={label}
-                  aria-pressed={selected === p.target.month}
+                  aria-pressed={month.month === p.target.month}
                   onClick={() => onSelect(p.target.month)}
                 >
                   <span className="ng-dots">
@@ -506,7 +513,7 @@ function Trajectory({
       <div className="ng-month">
         <div className="ng-month-numbers" aria-live="polite">
           <h3>
-            {monthName(selected)} target{' '}
+            {monthName(month.month)} target{' '}
             {month.locked && (
               <span className="ng-fixed">
                 <LockKeyhole aria-hidden size={14} /> Fixed

@@ -37,16 +37,19 @@ export function dayNumber(day: DateKey): number {
   )
   return (ms - YEAR) / DAY
 }
+const START_2027_SAST = Date.parse('2026-12-31T22:00:00.000Z')
+const END_2027_SAST = Date.parse('2027-12-31T22:00:00.000Z')
 export function plannerDate(index: number): DateKey {
-  check(Number.isInteger(index) && index >= -3660 && index <= 3660, 'Date outside planner range')
+  check(Number.isInteger(index) && index >= 0 && index < 365, 'Dates must stay within 2027.')
   return new Date(YEAR + index * DAY).toISOString().slice(0, 10) as DateKey
 }
 function localDay(instant: Instant): number {
   const ms = timestamp(instant)
   return Math.floor((ms + localOffsetMs(ms) - YEAR) / DAY)
 }
-export function plannerPhase(_at: Instant): 'preview' | 'active' | 'review' {
-  return 'active'
+export function plannerPhase(at: Instant): 'preview' | 'active' | 'review' {
+  const ms = timestamp(at)
+  return ms < START_2027_SAST ? 'preview' : ms >= END_2027_SAST ? 'review' : 'active'
 }
 export function mondayWeekday(day: DateKey): Weekday {
   return ((((dayNumber(day) + 4) % 7) + 7) % 7 + 1) as Weekday

@@ -490,5 +490,3 @@ dialog.sheet {
   :is(input, select, textarea):enabled:hover { border-color: var(--color-muted); }
   .sheet-head .icon-btn:hover { color: var(--color-ink); background: var(--color-selected); }
 }
-
-@import './session/access.css';

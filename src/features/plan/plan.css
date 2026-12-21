@@ -75,35 +75,44 @@
 .p27-tools [aria-pressed='true'],
 .p27-filter-options [aria-pressed='true'],
 .p27-legend button[aria-pressed='true'] {
-  background: var(--color-selected);
-  border-color: var(--color-control);
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  border-color: transparent;
 }
 .p27-seg {
-  background: var(--color-surface-1);
-  box-shadow: inset 0 0 0 1px var(--color-edge);
-  border-radius: 12px;
-  padding: 4px;
+  background: var(--ns-surface-low);
+  box-shadow: inset 0 0 0 1px var(--ns-outline-variant);
+  border-radius: var(--ns-shape-xl);
+  padding: 0;
+  overflow: hidden;
   min-width: 0;
   max-width: 100%;
 }
 .p27-seg button {
   flex: auto;
-  min-height: 48px;
-  min-width: 48px;
+  min-height: var(--ns-target);
+  min-width: var(--ns-target);
   justify-content: center;
   gap: 6px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 6px;
-  color: var(--color-muted);
+  font-weight: 600;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 0;
+  color: var(--ns-on-surface-variant);
+  box-shadow:
+    -1px 0 0 var(--ns-outline-variant),
+    0 -1px 0 var(--ns-outline-variant);
+}
+.p27-seg button:focus-visible {
+  z-index: 1;
+  outline: var(--ring);
+  outline-offset: -3px;
 }
 .p27-seg [aria-pressed='true'],
 .p27-quarter-month[aria-pressed='true'] {
-  color: var(--color-ink);
-  background: var(--color-selected);
-  box-shadow:
-    inset 0 1px 0 var(--color-edge),
-    inset 0 0 0 1px var(--color-control);
+  color: var(--ns-on-secondary-container);
+  background: var(--ns-secondary-container);
+  font-weight: 700;
 }
 .p27-step {
   min-width: 0;
@@ -1170,3 +1179,11 @@
 }
 
 .p27-date:focus-visible { outline-offset: -4px; }
+@media (forced-colors: active) {
+  .p27-seg button,
+  .p27-date[aria-pressed='true'],
+  .p27-tile[aria-current='true'] {
+    box-shadow: none;
+    border: 1px solid ButtonText;
+  }
+}

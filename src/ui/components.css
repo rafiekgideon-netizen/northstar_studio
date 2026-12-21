@@ -1,0 +1,320 @@
+/* NORTHSTAR 27 — Shared Material Design 3 component primitives
+ * Native HTML semantics, 48px touch targets, visible focus rings,
+ * restrained state layers, and reduced-motion / forced-colors support.
+ */
+
+/* --- Buttons --- */
+.ns-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: var(--ns-target);
+  min-inline-size: var(--ns-target);
+  max-inline-size: 100%;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--ns-shape-full);
+  background: var(--ns-primary);
+  color: var(--ns-on-primary);
+  font: var(--ns-type-label-lg);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--ns-dur-std) var(--ns-ease-standard),
+    border-color var(--ns-dur-std) var(--ns-ease-standard),
+    color var(--ns-dur-std) var(--ns-ease-standard),
+    box-shadow var(--ns-dur-std) var(--ns-ease-standard),
+    transform var(--ns-dur-quick) var(--ns-ease-standard);
+}
+
+.ns-button.ns-tonal {
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  border-color: transparent;
+}
+
+.ns-button.ns-outlined {
+  background: transparent;
+  color: var(--ns-on-surface);
+  border-color: var(--ns-outline);
+}
+
+.ns-button.ns-text {
+  background: transparent;
+  color: var(--ns-on-surface-variant);
+  border-color: transparent;
+  padding-inline: 12px;
+}
+
+.ns-button.ns-danger {
+  background: var(--ns-error-container);
+  color: var(--ns-on-error-container);
+  border-color: transparent;
+}
+
+.ns-button.ns-icon {
+  padding: 0;
+  inline-size: var(--ns-target);
+  border-radius: var(--ns-shape-full);
+  background: transparent;
+  color: var(--ns-on-surface-variant);
+}
+
+.ns-button:focus-visible {
+  outline: var(--ring);
+  outline-offset: 3px;
+}
+
+.ns-button:disabled {
+  cursor: default;
+  background: var(--ns-surface-default);
+  color: var(--ns-on-surface-muted);
+  border-color: transparent;
+  opacity: 1;
+}
+
+.ns-button.ns-outlined:disabled {
+  background: transparent;
+  border-color: var(--ns-outline-variant);
+}
+
+.ns-button.ns-text:disabled,
+.ns-button.ns-icon:disabled {
+  background: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ns-button:enabled:hover {
+    filter: brightness(1.06);
+  }
+  .ns-button.ns-outlined:enabled:hover,
+  .ns-button.ns-text:enabled:hover,
+  .ns-button.ns-icon:enabled:hover {
+    filter: none;
+    background: var(--ns-surface-default);
+    color: var(--ns-on-surface);
+  }
+  .ns-button.ns-tonal:enabled:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.ns-button:enabled:active {
+  transform: scale(0.98);
+}
+
+/* --- Segmented Control (pressed-button group, not ARIA tabs) --- */
+.ns-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0;
+  border-radius: var(--ns-shape-full);
+  border: 1px solid var(--ns-outline-variant);
+  background: var(--ns-surface-low);
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.ns-segments > button {
+  position: relative;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: var(--ns-target);
+  min-inline-size: var(--ns-target);
+  padding: 8px 16px;
+  border: 0;
+  border-inline-start: 1px solid var(--ns-outline-variant);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ns-on-surface-variant);
+  font: var(--ns-type-label-lg);
+  line-height: 1.25;
+  white-space: nowrap;
+  transition:
+    background-color var(--ns-dur-std) var(--ns-ease-standard),
+    color var(--ns-dur-std) var(--ns-ease-standard);
+}
+
+.ns-segments > button:first-child {
+  border-inline-start: 0;
+}
+
+.ns-segments > button[aria-pressed='true'] {
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
+  font-weight: 700;
+}
+
+.ns-segments > button:focus-visible {
+  outline: var(--ring);
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+.ns-segments > button:disabled {
+  color: var(--ns-on-surface-muted);
+  cursor: default;
+  opacity: 0.72;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ns-segments > button[aria-pressed='false']:enabled:hover {
+    background: var(--ns-surface-default);
+    color: var(--ns-on-surface);
+  }
+}
+
+/* --- Shared Surface / Card Upgrades (aligned to M3 ladder, zero nested box spam) --- */
+.ns-surface-card {
+  min-inline-size: 0;
+  background: var(--ns-surface-low);
+  color: var(--ns-on-surface);
+  border: 1px solid var(--ns-hairline);
+  border-radius: var(--ns-shape-lg);
+  padding: var(--ns-space-5);
+}
+
+.ns-surface-tonal {
+  min-inline-size: 0;
+  background: var(--ns-surface-default);
+  color: var(--ns-on-surface);
+  border: 0;
+  border-radius: var(--ns-shape-lg);
+  padding: var(--ns-space-4);
+}
+
+/* --- Legacy .btn / .icon-btn alignment (gradual, backwards-compatible) --- */
+.btn.primary {
+  background: var(--ns-primary);
+  color: var(--ns-on-primary);
+  border-color: transparent;
+  border-radius: var(--ns-shape-full);
+  box-shadow: none;
+}
+
+.btn.primary:focus-visible,
+.btn.primary[data-log-result]:focus-visible {
+  outline: var(--ring);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  background: var(--ns-surface-default);
+  color: var(--ns-on-surface-muted);
+  border-color: transparent;
+}
+
+.panel {
+  border-radius: var(--ns-shape-lg);
+  box-shadow: var(--ns-elev-0);
+  border-color: var(--ns-hairline);
+}
+
+/* --- Form Field alignment (native semantics preserved) --- */
+.field > label,
+.field > span:first-child {
+  color: var(--ns-on-surface-variant);
+  font: var(--ns-type-label-md);
+}
+
+input:not([type='checkbox'], [type='radio'], [type='range']),
+select,
+textarea {
+  border-color: var(--ns-outline);
+  border-radius: var(--ns-shape-md);
+  background: var(--ns-surface-low);
+  color: var(--ns-on-surface);
+}
+
+input:not([type='checkbox'], [type='radio'], [type='range']):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--ns-primary);
+  outline: var(--ring);
+  outline-offset: 2px;
+}
+
+/* --- Native Sheet visual refinement (keeps Sheet.tsx API & lifecycle verbatim) --- */
+dialog.sheet {
+  background: var(--ns-surface-high);
+  color: var(--ns-on-surface);
+  border: 1px solid var(--ns-outline-variant);
+  border-radius: var(--ns-shape-2xl) var(--ns-shape-2xl) 0 0;
+  box-shadow: var(--ns-elev-3);
+}
+
+@media (min-width: 700px) {
+  dialog.sheet {
+    border-radius: var(--ns-shape-2xl);
+  }
+}
+
+.grip:before {
+  width: 36px;
+  height: 4px;
+  background: var(--ns-outline);
+  border-radius: var(--ns-shape-full);
+  opacity: 0.75;
+}
+
+/* --- Snackbar / Toast M3 inverse-surface pairing --- */
+.toast {
+  background: var(--ns-inverse-surface);
+  color: var(--ns-inverse-on-surface);
+  border: 1px solid transparent;
+  border-radius: var(--ns-shape-md);
+  box-shadow: var(--ns-elev-3);
+}
+
+.toast > svg {
+  color: var(--ns-inverse-primary);
+}
+
+.toast .btn.ghost,
+.toast .icon-btn {
+  color: var(--ns-inverse-on-surface);
+}
+
+.toast .btn.ghost:hover:enabled,
+.toast .icon-btn:hover:enabled {
+  background: color-mix(in srgb, var(--ns-inverse-on-surface) 12%, transparent);
+}
+
+.toast[data-feedback='paid'] {
+  border-color: var(--ns-primary);
+}
+
+/* --- Accessibility & Forced Colors --- */
+@media (forced-colors: active) {
+  .ns-button,
+  .ns-segments,
+  .ns-segments > button[aria-pressed='true'] {
+    border: 1px solid ButtonText;
+  }
+  .ns-segments > button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-button,
+  .ns-segments > button,
+  .route,
+  .ns-tab-pane,
+  .ns-spin {
+    animation: none !important;
+    transition: none !important;
+  }
+}

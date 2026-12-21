@@ -10,7 +10,7 @@ import {
   validateBoardPhotoLink,
   validateBoardResize,
 } from '@/contract/board'
-import { dayNumber, plannerPhase } from '@/contract/calendar'
+import { dayNumber, plannerDate, plannerPhase } from '@/contract/calendar'
 import { replayGoal } from '@/contract/goal'
 import { seedCalendar, validateCalendar } from '@/features/today/calendar'
 import { seedGoal, validateGoal } from '@/features/goal/events'
@@ -22,7 +22,10 @@ import { localDate } from '@/ui/format'
 
 export const demoStart = '2027-05-05T14:55:00.000Z'
 export function dayAt(now: Instant): DateKey {
-  return localDate(now) as DateKey
+  const d = localDate(now)
+  if (d < '2027-01-01') return '2027-01-01'
+  if (d > '2027-12-31') return '2027-12-31'
+  return d as DateKey
 }
 function freeze<T>(thing: T): T {
   if (thing && typeof thing === 'object' && !Object.isFrozen(thing)) {
@@ -215,7 +218,7 @@ export class MemoryRepository implements Repository {
     for (const listener of this.listeners) listener()
   }
   selectDate = (date: DateKey) => {
-    dayNumber(date)
+    plannerDate(dayNumber(date))
     if (this.current.date !== date) this.replace({ ...this.current, date })
   }
   tick = (now: Instant) => {

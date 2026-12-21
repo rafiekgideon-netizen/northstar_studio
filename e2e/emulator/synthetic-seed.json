@@ -1,0 +1,83 @@
+{
+  "projectId": "demo-northstar-test",
+  "authUser": {
+    "uid": "synthetic-owner-001",
+    "email": "synthetic-tester@example.invalid",
+    "emailVerified": true,
+    "displayName": "Synthetic Northstar Reviewer With Very Long Display Name For Wrapping Check"
+  },
+  "otherUser": {
+    "uid": "synthetic-other-002",
+    "email": "other-synthetic@example.invalid",
+    "emailVerified": true,
+    "displayName": "Other Synthetic User"
+  },
+  "userProfile": {
+    "ownerUid": "synthetic-owner-001",
+    "email": "synthetic-tester@example.invalid",
+    "displayName": "Synthetic Northstar Reviewer With Very Long Display Name For Wrapping Check",
+    "theme": "dark",
+    "haptics": true,
+    "timeZone": "Africa/Johannesburg",
+    "capacity": 2,
+    "syncRevision": 1
+  },
+  "plannerItems": [
+    {
+      "docId": "entries__syn-entry-001",
+      "collectionKey": "entries",
+      "itemId": "syn-entry-001",
+      "deleted": false,
+      "revision": 1,
+      "payload": {
+        "id": "syn-entry-001",
+        "title": "Synthetic LAIS discovery call",
+        "pillar": "lais",
+        "kind": "task",
+        "action": "pitch",
+        "busy": true,
+        "heavy": false
+      }
+    },
+    {
+      "docId": "expenses__syn-exp-001",
+      "collectionKey": "expenses",
+      "itemId": "syn-exp-001",
+      "deleted": false,
+      "revision": 1,
+      "payload": {
+        "id": "syn-exp-001",
+        "merchant": "Synthetic Grocer",
+        "amountCents": 65000,
+        "date": "2027-05-05"
+      }
+    },
+    {
+      "docId": "boardItems__syn-board-001",
+      "collectionKey": "boardItems",
+      "itemId": "syn-board-001",
+      "deleted": false,
+      "revision": 1,
+      "payload": {
+        "id": "syn-board-001",
+        "month": "2027-05",
+        "label": "Synthetic Vision Card"
+      }
+    }
+  ],
+  "plannerSections": [
+    {
+      "sectionKey": "layouts",
+      "revision": 1,
+      "payload": {
+        "2027-05-05": [
+          "score",
+          "funds",
+          "quick",
+          "actions",
+          "commitments"
+        ]
+      }
+    }
+  ]
+}

@@ -127,8 +127,10 @@ export function collectDailySignals(s: Session) {
     }
   })
 
-  const startIdx = dayNumber(s.date)
-  const windowDates = Array.from({ length: 4 }, (_, i) => plannerDate(startIdx + i))
+  const startIdx = Math.max(0, Math.min(364, dayNumber(s.date)))
+  const windowDates = Array.from({ length: 4 }, (_, i) => startIdx + i)
+    .filter((i) => i >= 0 && i < 365)
+    .map((i) => plannerDate(i))
 
   const clientMeetings = windowDates.flatMap((date) =>
     dayEntries(s, date)

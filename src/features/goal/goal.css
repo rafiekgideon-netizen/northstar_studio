@@ -1,7 +1,7 @@
 /* The annual instrument and the dated ledger share the same reading column. */
 .ng-root {
   --ng-chart-height: clamp(8rem, 13vw, 11rem);
-  --ng-line: 1px solid var(--color-line);
+  --ng-line: 1px solid var(--ns-hairline);
   container: goal / inline-size;
 }
 .ng-heading,
@@ -10,14 +10,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ns-space-2);
 }
 .ng-heading .ng-caption {
-  margin-top: 4px;
+  margin-top: var(--ns-space-1);
   font: var(--metric);
 }
 .ng-caption {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
   font-size: 0.875rem;
   line-height: 1.43;
 }
@@ -42,6 +42,8 @@
   display: grid;
   align-content: space-between;
   gap: var(--gap);
+  background: var(--ns-surface-low);
+  border-color: var(--ns-hairline);
 }
 .ng-totals {
   display: flex;
@@ -62,7 +64,7 @@
 .ng-totals h2,
 .ng-totals small {
   font: var(--metric);
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
   letter-spacing: 0;
 }
 .ng-totals h2 {
@@ -78,12 +80,15 @@
 .ng-totals strong,
 .ng-pace-figure {
   font: var(--readout);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0;
+  color: var(--ns-on-surface);
+  overflow-wrap: anywhere;
 }
 .ng-totals strong span,
 .ng-totals small,
 .ng-pace-figure small {
-  color: var(--color-muted);
+  color: var(--ns-on-surface-muted);
 }
 .ng-ticks {
   display: grid;
@@ -117,8 +122,10 @@
 }
 .ng-pace {
   display: grid;
-  gap: 8px;
+  gap: var(--ns-space-2);
   align-content: space-between;
+  background: var(--ns-surface-low);
+  border-color: var(--ns-hairline);
 }
 .ng-pace-figure small {
   font: 400 1rem/1.43 var(--font-sans);
@@ -153,30 +160,37 @@
 .ng-seg {
   display: flex;
   flex-wrap: wrap;
-  padding: var(--inset);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-key);
-  background: var(--color-surface-2);
+  padding: 0;
+  border: 1px solid var(--ns-outline-variant);
+  border-radius: var(--ns-shape-xl);
+  background: var(--ns-surface-low);
+  overflow: hidden;
   max-width: 100%;
 }
 .ng-seg button {
   flex: auto;
-  padding: 8px 12px;
-  min-height: var(--hit);
-  border: 1px solid transparent;
-  border-radius: var(--radius-detail);
-  color: var(--color-secondary);
+  min-inline-size: 0;
+  padding: var(--ns-space-2) 14px;
+  min-height: var(--ns-target);
+  border: 0;
+  border-radius: 0;
+  color: var(--ns-on-surface-variant);
+  white-space: normal;
+  text-align: center;
+  box-shadow:
+    -1px 0 0 var(--ns-outline-variant),
+    0 -1px 0 var(--ns-outline-variant);
 }
 .ng-seg button[aria-pressed='true'] {
-  background: var(--color-selected);
-  color: var(--color-ink);
+  background: var(--ns-secondary-container);
+  color: var(--ns-on-secondary-container);
   font-weight: 700;
-  border-color: var(--color-control);
-  box-shadow: var(--edge-lit);
+  border-color: transparent;
 }
 .ng-seg button:focus-visible,
 .ng-chart button:focus-visible {
-  z-index: auto;
+  z-index: 1;
+  outline: var(--ring);
   outline-offset: -3px;
 }
 .ng-ledger {
@@ -194,7 +208,9 @@
 }
 .ng-records {
   margin-top: var(--gap);
-  padding-block: 4px;
+  padding-block: var(--ns-space-1);
+  background: var(--ns-surface-low);
+  border-color: var(--ns-hairline);
 }
 .ng-records,
 .res-panel .res-list {
@@ -204,10 +220,10 @@
   scrollbar-color: var(--color-control) transparent;
 }
 .ng-records .res-row {
-  padding-block: 8px;
+  padding-block: var(--ns-space-2);
 }
 .ng-event {
-  padding-top: 12px;
+  padding-top: var(--ns-space-3);
   border-bottom: var(--ng-line);
 }
 .ng-planned .ng-event {
@@ -215,10 +231,10 @@
 }
 .ng-blank,
 .ng-records > .ng-caption {
-  padding-block: 12px;
+  padding-block: var(--ns-space-3);
 }
 .ng-blank {
-  color: var(--color-secondary);
+  color: var(--ns-on-surface-variant);
 }
 
 /* Plot zero and the upper bound on a non-scrolling axis.
@@ -226,6 +242,8 @@
 .ng-trajectory {
   --ng-actual: var(--color-star);
   container: ng-trajectory / inline-size;
+  background: var(--ns-surface-low);
+  border-color: var(--ns-hairline);
 }
 .ng-trajectory[data-metric='Clients'] {
   --ng-actual: var(--color-ink);
@@ -309,9 +327,9 @@
   margin-top: 8px;
 }
 .ng-chart button[aria-pressed='true'] {
-  background: var(--color-selected);
-  border-bottom-color: var(--color-ink);
-  color: var(--color-ink);
+  background: var(--ns-secondary-container);
+  border-bottom-color: var(--ns-on-secondary-container);
+  color: var(--ns-on-secondary-container);
 }
 .ng-chart button[aria-pressed='true'] b {
   color: inherit;
@@ -593,4 +611,14 @@
 .ng-records .res-row:focus-visible { outline-offset: -3px; }
 .ng-records .res-amount { text-align: end; font-variant-numeric: tabular-nums; }
 .ng-records .res-name { overflow-wrap: anywhere; min-inline-size: 0; }
-.ng-tabs button[aria-pressed='true'] { font-weight: 700; border-color: var(--color-control); }
+.ng-gap .mono, .ng-annual .mono, .ng-month-numbers strong {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  .ng-seg button,
+  .ng-chart button[aria-pressed='true'] {
+    box-shadow: none;
+    border: 1px solid ButtonText;
+  }
+}

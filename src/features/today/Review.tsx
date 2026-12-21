@@ -471,7 +471,9 @@ export default function Review() {
   )
   let slot: DateKey | undefined
   if (current && !planned && !prompt(s, 'noGoalTime', week.start)) {
-    for (let n = dayNumber(s.today); n <= dayNumber(week.end); n++) {
+    const from = Math.max(0, dayNumber(s.today))
+    const to = Math.min(364, dayNumber(week.end))
+    for (let n = from; n <= to; n++) {
       if (suggestTime(s, plannerDate(n)) !== null) {
         slot = plannerDate(n)
         break

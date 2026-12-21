@@ -413,7 +413,7 @@ function FastCapture() {
           <Sparkles size={15} className={aiBusy ? 'ns-spin' : ''} aria-hidden />
           {aiBusy ? 'Parsing…' : 'AI Parse'}
         </button>
-        <button className="btn primary" type="submit" disabled={!title.trim() || saving}>
+        <button className="ns-button" type="submit" disabled={!title.trim() || saving}>
           <Plus size={16} aria-hidden />
           Add
         </button>
@@ -421,19 +421,19 @@ function FastCapture() {
       {draft && (
         <div className="ai-capture-preview" role="status">
           <div className="between">
-            <strong style={{ fontSize: '0.875rem' }}>
+            <strong className="ai-preview-title">
               {draft.kind === 'entry'
                 ? 'AI parsed planner item'
                 : draft.kind === 'expense'
                   ? 'AI parsed household expense'
                   : 'Need a quick detail'}
             </strong>
-            <span className="muted mono" style={{ fontSize: '0.75rem' }}>
+            <span className="ai-preview-meta mono">
               {draft.confidence} confidence · {draft.latencyMs} ms
             </span>
           </div>
           {draft.kind === 'entry' && draft.entry && (
-            <p className="muted" style={{ margin: 0, fontSize: '0.875rem' }}>
+            <p className="ai-preview-copy">
               {draft.entry.title} · {pillarLabels[draft.entry.pillar]} · {prettyDate(draft.entry.date as DateKey)} ·{' '}
               {draft.entry.allDay
                 ? 'All day'
@@ -441,19 +441,19 @@ function FastCapture() {
             </p>
           )}
           {draft.kind === 'expense' && draft.expense && (
-            <div className="row" style={{ flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-              <span className="mono" style={{ fontWeight: 600 }}>
+            <div className="row ai-preview-expense">
+              <span className="mono ai-preview-amount">
                 {money(draft.expense.amountCents)}
               </span>
-              <span className="muted" style={{ fontSize: '0.875rem' }}>
+              <span className="ai-preview-copy">
                 {draft.expense.merchant} · {prettyDate(draft.expense.date as DateKey)}
               </span>
               {activeCategories.length > 0 && (
                 <select
                   aria-label="Expense category"
+                  className="ai-preview-select"
                   value={selectedCatId}
                   onChange={(e) => setSelectedCatId(e.target.value)}
-                  style={{ minHeight: '34px', fontSize: '0.8125rem' }}
                 >
                   {activeCategories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -465,15 +465,15 @@ function FastCapture() {
             </div>
           )}
           {draft.kind === 'clarify' && (
-            <p className="muted" style={{ margin: 0, fontSize: '0.875rem' }}>
+            <p className="ai-preview-copy">
               {draft.message}
             </p>
           )}
-          <div className="row" style={{ gap: '8px' }}>
+          <div className="row ai-preview-actions">
             {(draft.kind === 'entry' || draft.kind === 'expense') && (
               <button
                 type="button"
-                className="btn primary"
+                className="ns-button"
                 disabled={saving}
                 onClick={() => void confirmAIDraft()}
               >

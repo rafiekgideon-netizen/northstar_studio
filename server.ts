@@ -6,6 +6,7 @@ import { parseMode, runNodeAI } from './backend/server/node-ai.ts'
 
 const isProd = process.env.NODE_ENV === 'production'
 const port = Number(process.env.PORT || 3000)
+const host = process.env.HOST || '0.0.0.0'
 
 async function createApp() {
   const app = express()
@@ -97,8 +98,8 @@ async function createApp() {
     })
   }
 
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`NORTHSTAR 27 server listening on http://0.0.0.0:${port}`)
+  app.listen(port, host, () => {
+    console.log(`NORTHSTAR 27 server listening on http://${host}:${port}`)
   })
 }
 

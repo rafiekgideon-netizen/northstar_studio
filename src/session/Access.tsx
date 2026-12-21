@@ -87,9 +87,22 @@ export function Access({
   const currentRepo = useRef<DurableRepository | null>(null)
   const hydratingUid = useRef<string | null>(null)
 
-  const theme = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
-    ? 'light'
-    : 'dark'
+  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
+      ? 'light'
+      : 'dark',
+  )
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    const syncTheme = () => {
+      setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+    }
+    syncTheme()
+    const observer = new MutationObserver(syncTheme)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     void testConnection()

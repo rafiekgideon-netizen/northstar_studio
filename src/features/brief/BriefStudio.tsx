@@ -25,6 +25,8 @@ import {
 } from '@/lib/ai-config'
 import { askNodeAI, collectDailySignals, testNodeConnection } from '@/features/copilot/ai'
 import { formatLocalTimeFromIso, fullDate, localTime, timeZoneLabel } from '@/ui/format'
+import { Button } from '@/ui/Button'
+import { SegmentedControl } from '@/ui/SegmentedControl'
 import './brief.css'
 
 type StudioTab = 'brief' | 'history' | 'grounding'
@@ -206,7 +208,7 @@ export default function BriefStudio() {
   return (
     <div className="bs-root">
       <div className="bs-head">
-        <div>
+        <div className="bs-head-title">
           <h1>AI Brief</h1>
           <p className="bs-subtitle">
             {fullDate(s.today)} · {localTime(s.now)} {timeZoneLabel(s.now)}
@@ -214,26 +216,24 @@ export default function BriefStudio() {
           </p>
         </div>
         <div className="bs-head-actions">
-          <div className="bs-tabs" role="group" aria-label="AI Brief sections">
-            <button type="button" aria-pressed={tab === 'brief'} onClick={() => switchTab('brief')}>
-              Latest brief
-            </button>
-            <button type="button" aria-pressed={tab === 'history'} onClick={() => switchTab('history')}>
-              History ({config.history.length})
-            </button>
-            <button type="button" aria-pressed={tab === 'grounding'} onClick={() => switchTab('grounding')}>
-              Context
-            </button>
-          </div>
-          <button
-            type="button"
-            className="btn primary"
+          <SegmentedControl
+            label="AI Brief sections"
+            value={tab}
+            onChange={switchTab}
+            options={[
+              { value: 'brief', label: 'Latest brief' },
+              { value: 'history', label: `History (${config.history.length})` },
+              { value: 'grounding', label: 'Context' },
+            ]}
+          />
+          <Button
+            variant="filled"
             disabled={generating}
             onClick={() => void regenerateBrief()}
           >
             <Sparkles size={16} aria-hidden />
             {generating ? 'Generating…' : 'Regenerate brief'}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -241,25 +241,30 @@ export default function BriefStudio() {
         <section className="panel bs-brief-card" aria-label="NODE daily brief output">
           <div className="ns-tab-pane" key={tab} data-dir={tabDir}>
             {tab === 'brief' && (
-              <div className="stack" style={{ gap: '16px' }}>
+              <div className="stack bs-pane-stack">
                 {genError && (
-                  <p className="error" role="alert">
+                  <p className="error bs-error-box" role="alert">
                     {genError}
                   </p>
                 )}
                 {generating && (
-                  <div className="stack" aria-label="Generating live Gemini daily brief">
-                    <div className="bs-skeleton" style={{ width: '58%' }} />
-                    <div className="bs-skeleton" style={{ width: '92%' }} />
-                    <div className="bs-skeleton" style={{ width: '84%' }} />
-                    <div className="bs-skeleton" style={{ width: '74%' }} />
+                  <div className="stack bs-pane-tight">
+                    <p className="bs-gen-status" role="status">
+                      Generating daily brief…
+                    </p>
+                    <div className="stack" aria-hidden="true">
+                      <div className="bs-skeleton bs-skeleton-w58" />
+                      <div className="bs-skeleton bs-skeleton-w92" />
+                      <div className="bs-skeleton bs-skeleton-w84" />
+                      <div className="bs-skeleton bs-skeleton-w74" />
+                    </div>
                   </div>
                 )}
                 {!generating && !latestBrief && (
-                  <div className="stack" style={{ gap: '12px' }}>
-                    <div className="row" style={{ gap: '8px' }}>
+                  <div className="stack bs-pane-tight">
+                    <div className="row bs-empty-head">
                       <AudioLines size={19} aria-hidden />
-                      <h2 style={{ margin: 0, fontSize: '1.125rem' }}>No brief generated yet</h2>
+                      <h2 className="bs-empty-heading">No brief generated yet</h2>
                     </div>
                     <p className="bs-empty">
                       Run a live Gemini-powered NODE daily brief grounded in your overdue tasks, Google Calendar,
@@ -268,7 +273,7 @@ export default function BriefStudio() {
                     <div>
                       <button
                         type="button"
-                        className="btn primary"
+                        className="ns-button"
                         disabled={generating}
                         onClick={() => void regenerateBrief()}
                       >
@@ -279,7 +284,7 @@ export default function BriefStudio() {
                   </div>
                 )}
                 {!generating && latestBrief && (
-                  <div className="stack" style={{ gap: '14px' }}>
+                  <div className="stack bs-pane-stack">
                     <div className="bs-meta-row">
                       <span>{fullDate(latestBrief.dateKey as never)}</span>
                       <span aria-hidden>·</span>
@@ -293,7 +298,7 @@ export default function BriefStudio() {
                         </>
                       )}
                       <span aria-hidden>·</span>
-                      <span style={{ textTransform: 'capitalize' }}>{latestBrief.tone} tone</span>
+                      <span className="bs-capitalize">{latestBrief.tone} tone</span>
                     </div>
                     <p className="bs-headline">{latestBrief.headline}</p>
                     <dl className="bs-sections-dl">
@@ -330,7 +335,7 @@ export default function BriefStudio() {
                         </ul>
                       </div>
                     )}
-                    <p className="bs-meta-row" style={{ margin: 0 }}>
+                    <p className="bs-meta-row bs-meta-flush">
                       <span>Grounded on {latestBrief.grounding.overdueCount} overdue</span>
                       <span aria-hidden>·</span>
                       <span>{latestBrief.grounding.calendarCount} calendar events</span>
@@ -343,9 +348,9 @@ export default function BriefStudio() {
             )}
 
             {tab === 'history' && (
-              <div className="stack" style={{ gap: '14px' }}>
-                <div className="between">
-                  <h2 style={{ margin: 0, fontSize: '1.0625rem' }}>Recent briefs</h2>
+              <div className="stack bs-pane-stack">
+                <div className="between bs-pane-header">
+                  <h2 className="bs-section-heading">Recent briefs</h2>
                   {!!config.history.length && (
                     <button type="button" className="btn ghost" onClick={clearHistory}>
                       <Trash2 size={15} aria-hidden />
@@ -366,7 +371,7 @@ export default function BriefStudio() {
                           <span aria-hidden>·</span>
                           <span>{formatLocalTimeFromIso(item.createdAt)}</span>
                           <span aria-hidden>·</span>
-                          <span style={{ textTransform: 'capitalize' }}>{item.tone}</span>
+                          <span className="bs-capitalize">{item.tone}</span>
                           {item.latencyMs > 0 && (
                             <>
                               <span aria-hidden>·</span>
@@ -374,7 +379,7 @@ export default function BriefStudio() {
                             </>
                           )}
                         </div>
-                        <p style={{ margin: 0, fontSize: '0.9375rem', lineHeight: 1.5 }}>{item.headline}</p>
+                        <p className="bs-history-copy">{item.headline}</p>
                         <span className="bs-meta-row">
                           {item.grounding.calendarCount} events · {item.grounding.gmailCount} emails ·{' '}
                           {item.grounding.overdueCount} overdue
@@ -387,9 +392,9 @@ export default function BriefStudio() {
             )}
 
             {tab === 'grounding' && (
-              <div className="stack" style={{ gap: '16px' }}>
-                <div className="between">
-                  <h2 style={{ margin: 0, fontSize: '1.0625rem' }}>Live context snapshot</h2>
+              <div className="stack bs-pane-stack">
+                <div className="between bs-pane-header">
+                  <h2 className="bs-section-heading">Live context snapshot</h2>
                   {calendar.needsReauth || gmail.needsReauth ? (
                     <button
                       type="button"
@@ -429,8 +434,8 @@ export default function BriefStudio() {
                     <small>Overdue planner items</small>
                   </div>
                 </div>
-                <div className="stack" style={{ gap: '6px' }}>
-                  <p className="session-line" style={{ paddingBlock: 2 }}>
+                <div className="stack bs-source-list">
+                  <p className="session-line bs-source-line">
                     <CalendarDays size={16} aria-hidden />
                     Calendar ·{' '}
                     {calendar.needsReauth
@@ -439,7 +444,7 @@ export default function BriefStudio() {
                         ? `Synced ${formatLocalTimeFromIso(calendar.lastSyncedAt)}`
                         : 'Ready'}
                   </p>
-                  <p className="session-line" style={{ paddingBlock: 2 }}>
+                  <p className="session-line bs-source-line">
                     <Mail size={16} aria-hidden />
                     Gmail ·{' '}
                     {gmail.needsReauth
@@ -454,14 +459,14 @@ export default function BriefStudio() {
           </div>
         </section>
 
-        <aside className="panel stack" style={{ gap: '18px' }} aria-label="AI Brief preferences and diagnostics">
-          <div className="stack" style={{ gap: '8px' }}>
-            <h2 style={{ margin: 0, fontSize: '1.0625rem' }}>Brief settings</h2>
-            <p className="muted" style={{ margin: 0, fontSize: '0.875rem' }}>
+        <aside className="panel stack bs-aside" aria-label="AI Brief preferences and diagnostics">
+          <div className="stack bs-aside-intro">
+            <h2 className="bs-section-heading">Brief settings</h2>
+            <p className="bs-aside-copy">
               Tune how NODE summarizes your day. Changes sync automatically across your devices.
             </p>
             {saveError && (
-              <p className="error" role="alert">
+              <p className="error bs-error-box" role="alert">
                 {saveError}
               </p>
             )}
@@ -469,37 +474,28 @@ export default function BriefStudio() {
 
           <div className="bs-control-group">
             <label>Brief tone</label>
-            <div className="bs-seg" role="group" aria-label="Brief tone">
-              {(['crisp', 'coaching', 'executive'] as AIBriefTone[]).map((tone) => (
-                <button
-                  key={tone}
-                  type="button"
-                  aria-pressed={config.tone === tone}
-                  onClick={() => persistConfig({ ...config, tone })}
-                >
-                  {tone.charAt(0).toUpperCase() + tone.slice(1)}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              label="Brief tone"
+              value={config.tone}
+              onChange={(tone) => persistConfig({ ...config, tone })}
+              options={(['crisp', 'coaching', 'executive'] as AIBriefTone[]).map((tone) => ({
+                value: tone,
+                label: tone.charAt(0).toUpperCase() + tone.slice(1),
+              }))}
+            />
           </div>
 
           <div className="bs-control-group">
             <label>Reasoning depth</label>
-            <div className="bs-seg" role="group" aria-label="Reasoning depth">
-              {([
-                { key: 'fast', label: 'Fast' },
-                { key: 'balanced', label: 'Balanced' },
-              ] as { key: AIBriefDepth; label: string }[]).map((opt) => (
-                <button
-                  key={opt.key}
-                  type="button"
-                  aria-pressed={config.depth === opt.key}
-                  onClick={() => persistConfig({ ...config, depth: opt.key })}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              label="Reasoning depth"
+              value={config.depth}
+              onChange={(depth) => persistConfig({ ...config, depth })}
+              options={[
+                { value: 'fast' as AIBriefDepth, label: 'Fast' },
+                { value: 'balanced' as AIBriefDepth, label: 'Balanced' },
+              ]}
+            />
           </div>
 
           <div className="bs-control-group">
@@ -539,9 +535,9 @@ export default function BriefStudio() {
             <small className="muted mono">{config.customFocus.length} / 300</small>
           </div>
 
-          <div className="bs-control-group" style={{ borderTop: '1px solid var(--color-hairline)', paddingTop: '14px' }}>
+          <div className="bs-control-group bs-diag-group">
             <label>Gemini connection check</label>
-            <div className="row" style={{ flexWrap: 'wrap', gap: '8px' }}>
+            <div className="row bs-action-row">
               <button
                 type="button"
                 className="btn"
@@ -572,7 +568,7 @@ export default function BriefStudio() {
                     <span className="muted">{testResult.message}</span>
                   </>
                 ) : (
-                  <span className="error">{testResult.message}</span>
+                  <span className="error bs-error-box">{testResult.message}</span>
                 )}
               </div>
             )}

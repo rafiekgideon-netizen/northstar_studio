@@ -18,6 +18,15 @@ export const endDate = (month: MonthKey) =>
 export const sastDate = (instant: string) => localDate(instant) as DateKey
 const fixed = (target: MonthlyTarget) => target.month < '2027-04' || target.month === dec || target.locked
 
+/** Return the matching monthly target for a YYYY-MM or YYYY-MM-DD key, clamping outside the target year. */
+export function targetForMonth(targets: readonly MonthlyTarget[], dateOrMonth: string): MonthlyTarget {
+  check(targets.length > 0, 'At least one monthly target is required.')
+  const month = dateOrMonth.slice(0, 7)
+  const exact = targets.find((t) => t.month === month)
+  if (exact) return exact
+  return month < targets[0]!.month ? targets[0]! : targets[targets.length - 1]!
+}
+
 function check(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message)
 }

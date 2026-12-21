@@ -9,15 +9,17 @@ export function deviceTimeZone(): string {
 }
 
 export function timeZoneLabel(instant?: string): string {
+  const tz = deviceTimeZone()
+  if (tz === 'Africa/Johannesburg') return 'SAST'
   try {
     const d = instant ? new Date(instant) : new Date()
     const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: deviceTimeZone(),
+      timeZone: tz,
       timeZoneName: 'short',
     }).formatToParts(d)
-    return parts.find((p) => p.type === 'timeZoneName')?.value || deviceTimeZone()
+    return parts.find((p) => p.type === 'timeZoneName')?.value || tz
   } catch {
-    return deviceTimeZone()
+    return tz
   }
 }
 
