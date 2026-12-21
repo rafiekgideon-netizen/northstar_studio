@@ -1101,9 +1101,10 @@ export function Outstanding() {
   const { s } = usePlanner()
   const open = outstanding(s)
   if (!open.length) return null
-  const yesterday = plannerDate(dayNumber(s.today) - 1)
-  const recent = open.filter((o) => o.endDate === yesterday)
-  const older = open.filter((o) => o.endDate !== yesterday)
+  const todayIdx = dayNumber(s.today)
+  const yesterday = todayIdx > 0 ? plannerDate(todayIdx - 1) : null
+  const recent = yesterday ? open.filter((o) => o.endDate === yesterday) : []
+  const older = yesterday ? open.filter((o) => o.endDate !== yesterday) : open
   return (
     <section className="panel da-stack" aria-label="Outstanding work">
       <div className="da-spread">

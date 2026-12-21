@@ -13,6 +13,7 @@ import { dayNumber, mondayWeekday, plannerDate } from '@/contract/calendar'
 import { replayGoal } from '@/contract/goal'
 import { usePlanner } from '@/session/Provider'
 import { weekly } from './weekly'
+import { clampStepDate2027, MAX_DAY_INDEX, MIN_DAY_INDEX, weekDays2027 } from './week'
 import { markers, summary } from '../budget/selectors'
 import { QuickExpense } from '../budget/Budget'
 import { useTools } from '@/shell/Tools'
@@ -123,8 +124,7 @@ function Funds() {
   )
 }
 function weekOf(day: DateKey) {
-  const start = dayNumber(day) - mondayWeekday(day) + 1
-  return Array.from({ length: 7 }, (_, i) => plannerDate(start + i))
+  return weekDays2027(day)
 }
 function Week() {
   const { s, selectDate } = usePlanner()
@@ -140,21 +140,23 @@ function Week() {
           <button
             className="icon-btn"
             aria-label="Previous week"
-            onClick={() => selectDate(plannerDate(index - 7))}
+            disabled={index <= MIN_DAY_INDEX}
+            onClick={() => selectDate(clampStepDate2027(index, -7))}
           >
             <ChevronLeft size={19} />
           </button>
           <button
             className="icon-btn"
             aria-label="Next week"
-            onClick={() => selectDate(plannerDate(index + 7))}
+            disabled={index >= MAX_DAY_INDEX}
+            onClick={() => selectDate(clampStepDate2027(index, 7))}
           >
             <ChevronRight size={19} />
           </button>
         </div>
       </div>
       <div className="days">
-        {days.map((day, i) => (
+        {days.map((day) => (
           <button
             key={day}
             data-date={day}
@@ -162,7 +164,7 @@ function Week() {
             aria-label={fullDate(day)}
             onClick={() => selectDate(day)}
           >
-            <span>{'MTWTFSS'[i]}</span>
+            <span>{'MTWTFSS'[mondayWeekday(day) - 1]}</span>
             <b>{Number(day.slice(-2))}</b>
             <i className={dayEntries(s, day).length ? 'booked' : ''} />
           </button>
@@ -172,8 +174,8 @@ function Week() {
         <input
           type="date"
           aria-label="Choose a date"
-          min="2026-01-01"
-          max="2028-12-31"
+          min="2027-01-01"
+          max="2027-12-31"
           value={s.date}
           onChange={(e) => {
             if (e.target.validity.valid && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value))

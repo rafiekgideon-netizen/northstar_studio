@@ -2,6 +2,8 @@ import { Component, type ErrorInfo, type ReactNode } from 'react'
 import Provider from '@/session/Provider'
 import Experience from '@/shell/Experience'
 import { navigate } from '@/shell/navigation'
+import { safeBoundaryMessage } from '@/session/access-errors'
+import { Wordmark } from '@/ui/PillarIcon'
 
 type BoundaryState = { error: Error | null }
 
@@ -18,18 +20,21 @@ class ErrorBoundary extends Component<{ children: ReactNode }, BoundaryState> {
 
   render() {
     if (!this.state.error) return this.props.children
+    const theme =
+      typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
+        ? 'light'
+        : 'dark'
+    const detail = safeBoundaryMessage(this.state.error)
     return (
       <main className="recovery panel stack">
-        <img
-          src="/icons/wordmark-dark.svg"
-          width="171"
-          height="26"
-          className="brand"
-          alt="NORTH STAR 27"
-          draggable={false}
-        />
+        <Wordmark theme={theme} />
         <h1>Couldn’t open this view</h1>
         <p>Try again before reloading. A reload closes open drafts and clears the temporary sample.</p>
+        {detail && (
+          <p className="muted mono" role="status">
+            {detail}
+          </p>
+        )}
         <button className="btn primary" onClick={() => this.setState({ error: null })}>
           Try again
         </button>

@@ -13,6 +13,7 @@ import {
 import { openDurable, type DurableRepository } from './durable'
 import { cleanupTemporaryDatabases } from '@/features/recovery/temporary'
 import { deviceTimeZone, localTime, timeZoneLabel } from '@/ui/format'
+import { describeAuthError } from './access-errors'
 
 export type AccountInfo = {
   uid: string
@@ -198,7 +199,7 @@ export function Access({
       setIsCheckingAuth(false)
     } catch (err) {
       console.error('Google sign-in failed:', err)
-      setAuthNotice('Sign-in was cancelled or blocked. Please allow pop-ups and try again.')
+      setAuthNotice(describeAuthError(err))
     } finally {
       setIsLoggingIn(false)
     }
