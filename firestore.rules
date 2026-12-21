@@ -1,0 +1,181 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-:.]+$');
+    }
+
+    function isValidUid(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCollectionKey(key) {
+      return key in [
+        'entries',
+        'occurrences',
+        'entryHistory',
+        'commitments',
+        'dayProtections',
+        'focusSessions',
+        'reviews',
+        'plannerPrompts',
+        'clients',
+        'agreements',
+        'goalResults',
+        'monthlyTargets',
+        'targetRevisions',
+        'boardItems',
+        'approvals',
+        'budgetMonths',
+        'incomePlans',
+        'incomeReceipts',
+        'budgetCategories',
+        'allocations',
+        'billRules',
+        'bills',
+        'expenses',
+        'refunds',
+        'reserveSnapshots',
+        'reserveTransfers',
+        'runwayScenarios'
+      ];
+    }
+
+    function isValidSectionKey(key) {
+      return key in ['finance', 'layouts', 'reviewPlans', 'budgetMeta', 'aiConfig'];
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerUid', 'theme', 'haptics', 'timeZone', 'syncRevision', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'email', 'displayName', 'theme', 'haptics', 'timeZone', 'capacity', 'syncRevision', 'createdAt', 'updatedAt'])
+        && isValidUid(data.ownerUid)
+        && data.ownerUid == userId
+        && data.theme in ['dark', 'light']
+        && data.haptics is bool
+        && data.timeZone is string && data.timeZone.size() >= 1 && data.timeZone.size() <= 64
+        && data.syncRevision is number && data.syncRevision >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('email' in data) || (data.email is string && data.email.size() <= 320))
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && (!('capacity' in data) || data.capacity == null || (data.capacity is number && data.capacity >= 0 && data.capacity <= 24));
+    }
+
+    function isValidPlannerItem(data, userId, docId) {
+      return data.keys().hasAll(['ownerUid', 'collectionKey', 'itemId', 'payload', 'deleted', 'revision', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'collectionKey', 'itemId', 'payload', 'deleted', 'revision', 'updatedAt'])
+        && isValidUid(data.ownerUid)
+        && data.ownerUid == userId
+        && isValidCollectionKey(data.collectionKey)
+        && isValidId(data.itemId)
+        && docId == data.collectionKey + '__' + data.itemId
+        && data.payload is map
+        && data.payload.size() <= 60
+        && data.deleted is bool
+        && data.revision is number && data.revision >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlannerSection(data, userId, sectionId) {
+      return data.keys().hasAll(['ownerUid', 'sectionKey', 'payload', 'revision', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'sectionKey', 'payload', 'revision', 'updatedAt'])
+        && isValidUid(data.ownerUid)
+        && data.ownerUid == userId
+        && isValidSectionKey(data.sectionKey)
+        && sectionId == data.sectionKey
+        && data.payload is map
+        && data.payload.size() <= 400
+        && data.revision is number && data.revision >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidUid(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidUid(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidUid(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'theme', 'haptics', 'timeZone', 'capacity', 'syncRevision', 'updatedAt']);
+      allow delete: if false;
+
+      match /items/{docId} {
+        allow get: if isValidUid(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if isValidUid(userId)
+          && isOwner(userId)
+          && resource.data.ownerUid == request.auth.uid;
+        allow create: if isValidUid(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidPlannerItem(incoming(), userId, docId)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidUid(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidPlannerItem(incoming(), userId, docId)
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().collectionKey == existing().collectionKey
+          && incoming().itemId == existing().itemId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['payload', 'deleted', 'revision', 'updatedAt']);
+        allow delete: if isValidUid(userId) && isValidId(docId) && isOwner(userId);
+      }
+
+      match /sections/{sectionId} {
+        allow get: if isValidUid(userId) && isValidId(sectionId) && isOwner(userId);
+        allow list: if isValidUid(userId)
+          && isOwner(userId)
+          && resource.data.ownerUid == request.auth.uid;
+        allow create: if isValidUid(userId)
+          && isValidId(sectionId)
+          && isOwner(userId)
+          && isValidPlannerSection(incoming(), userId, sectionId)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidUid(userId)
+          && isValidId(sectionId)
+          && isOwner(userId)
+          && isValidPlannerSection(incoming(), userId, sectionId)
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().sectionKey == existing().sectionKey
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['payload', 'revision', 'updatedAt']);
+        allow delete: if isValidUid(userId) && isValidId(sectionId) && isOwner(userId);
+      }
+    }
+  }
+}

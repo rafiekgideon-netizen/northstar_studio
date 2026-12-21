@@ -1,0 +1,565 @@
+package,version,license as declared,installation
+@alloc/quick-lru,5.3.0,MIT,development
+@babel/code-frame,7.29.20,MIT,development
+@babel/compat-data,7.29.17,MIT,development
+@babel/core,7.29.21,MIT,development
+@babel/generator,7.29.21,MIT,development
+@babel/helper-compilation-targets,7.29.17,MIT,development
+@babel/helper-globals,7.29.17,MIT,development
+@babel/helper-module-imports,7.29.17,MIT,development
+@babel/helper-module-transforms,7.29.20,MIT,development
+@babel/helper-string-parser,7.29.20,MIT,development
+@babel/helper-validator-identifier,7.29.20,MIT,development
+@babel/helper-validator-option,7.29.17,MIT,development
+@babel/helpers,7.29.20,MIT,development
+@babel/parser,7.29.21,MIT,development
+@babel/template,7.29.17,MIT,development
+@babel/traverse,7.29.20,MIT,development
+@babel/types,7.29.20,MIT,development
+@emnapi/runtime,1.11.3,MIT,runtime or build
+@esbuild/aix-ppc64,0.28.2,MIT,development
+@esbuild/android-arm,0.28.2,MIT,development
+@esbuild/android-arm64,0.28.2,MIT,development
+@esbuild/android-x64,0.28.2,MIT,development
+@esbuild/darwin-arm64,0.28.2,MIT,development
+@esbuild/darwin-x64,0.28.2,MIT,development
+@esbuild/freebsd-arm64,0.28.2,MIT,development
+@esbuild/freebsd-x64,0.28.2,MIT,development
+@esbuild/linux-arm,0.28.2,MIT,development
+@esbuild/linux-arm64,0.28.2,MIT,development
+@esbuild/linux-ia32,0.28.2,MIT,development
+@esbuild/linux-loong64,0.28.2,MIT,development
+@esbuild/linux-mips64el,0.28.2,MIT,development
+@esbuild/linux-ppc64,0.28.2,MIT,development
+@esbuild/linux-riscv64,0.28.2,MIT,development
+@esbuild/linux-s390x,0.28.2,MIT,development
+@esbuild/linux-x64,0.28.2,MIT,development
+@esbuild/netbsd-arm64,0.28.2,MIT,development
+@esbuild/netbsd-x64,0.28.2,MIT,development
+@esbuild/openbsd-arm64,0.28.2,MIT,development
+@esbuild/openbsd-x64,0.28.2,MIT,development
+@esbuild/openharmony-arm64,0.28.2,MIT,development
+@esbuild/sunos-x64,0.28.2,MIT,development
+@esbuild/win32-arm64,0.28.2,MIT,development
+@esbuild/win32-ia32,0.28.2,MIT,development
+@esbuild/win32-x64,0.28.2,MIT,development
+@eslint-community/eslint-utils,4.10.1,MIT,development
+eslint-visitor-keys,3.4.3,Apache-2.0,development
+@eslint-community/regexpp,4.12.4,MIT,development
+@eslint/config-array,0.21.2,Apache-2.0,development
+@eslint/config-helpers,0.4.2,Apache-2.0,development
+@eslint/core,0.17.0,Apache-2.0,development
+@eslint/eslintrc,3.3.7,MIT,development
+ajv,6.15.0,MIT,development
+json-schema-traverse,0.4.1,MIT,development
+@eslint/js,9.39.2,MIT,development
+@eslint/object-schema,2.1.7,Apache-2.0,development
+@eslint/plugin-kit,0.4.1,Apache-2.0,development
+@humanfs/core,0.19.2,Apache-2.0,development
+@humanfs/node,0.16.8,Apache-2.0,development
+@humanfs/types,0.15.0,Apache-2.0,development
+@humanwhocodes/module-importer,1.0.1,Apache-2.0,development
+@humanwhocodes/retry,0.4.3,Apache-2.0,development
+@img/colour,1.1.0,MIT,runtime or build
+@img/sharp-darwin-arm64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-darwin-x64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-freebsd-wasm32,0.35.6,Apache-2.0,runtime or build
+@img/sharp-libvips-darwin-arm64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-darwin-x64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linux-arm,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linux-arm64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linux-ppc64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linux-riscv64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linux-s390x,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linux-x64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linuxmusl-arm64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-libvips-linuxmusl-x64,1.3.5,LGPL-3.0-or-later,runtime or build
+@img/sharp-linux-arm,0.35.6,Apache-2.0,runtime or build
+@img/sharp-linux-arm64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-linux-ppc64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-linux-riscv64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-linux-s390x,0.35.6,Apache-2.0,runtime or build
+@img/sharp-linux-x64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-linuxmusl-arm64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-linuxmusl-x64,0.35.6,Apache-2.0,runtime or build
+@img/sharp-wasm32,0.35.6,Apache-2.0 AND LGPL-3.0-or-later AND MIT,runtime or build
+@img/sharp-webcontainers-wasm32,0.35.6,Apache-2.0,runtime or build
+@img/sharp-win32-arm64,0.35.6,Apache-2.0 AND LGPL-3.0-or-later,runtime or build
+@img/sharp-win32-ia32,0.35.6,Apache-2.0 AND LGPL-3.0-or-later,runtime or build
+@img/sharp-win32-x64,0.35.6,Apache-2.0 AND LGPL-3.0-or-later,runtime or build
+@isaacs/nonrecursive-glob-match,1.1.9,BlueOak-1.0.0,development
+@jridgewell/gen-mapping,0.3.13,MIT,development
+@jridgewell/remapping,2.3.5,MIT,development
+@jridgewell/resolve-uri,3.1.3,MIT,development
+@jridgewell/sourcemap-codec,1.6.0,MIT,development
+@jridgewell/trace-mapping,0.3.31,MIT,development
+@napi-rs/canvas,1.2.1,MIT,development
+@napi-rs/canvas-android-arm64,1.2.1,MIT,development
+@napi-rs/canvas-darwin-arm64,1.2.1,MIT,development
+@napi-rs/canvas-darwin-x64,1.2.1,MIT,development
+@napi-rs/canvas-linux-arm-gnueabihf,1.2.1,MIT,development
+@napi-rs/canvas-linux-arm64-gnu,1.2.1,MIT,development
+@napi-rs/canvas-linux-arm64-musl,1.2.1,MIT,development
+@napi-rs/canvas-linux-riscv64-gnu,1.2.1,MIT,development
+@napi-rs/canvas-linux-x64-gnu,1.2.1,MIT,development
+@napi-rs/canvas-linux-x64-musl,1.2.1,MIT,development
+@napi-rs/canvas-win32-arm64-msvc,1.2.1,MIT,development
+@napi-rs/canvas-win32-x64-msvc,1.2.1,MIT,development
+@next/env,16.5.3,MIT,runtime or build
+@next/eslint-plugin-next,16.5.3,MIT,development
+@eslint-community/eslint-utils,4.9.1,MIT,development
+eslint-visitor-keys,3.4.3,Apache-2.0,development
+@next/safe-image-optimization,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-darwin-arm64,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-darwin-x64,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-freebsd-wasm,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-linux-arm64-gnu,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-linux-arm64-musl,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-linux-riscv64-gnu,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-linux-x64-gnu,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-linux-x64-musl,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-webcontainers-wasm,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-win32-arm64-msvc,0.0.5,MIT,runtime or build
+@next/safe-image-optimization-win32-x64-msvc,0.0.5,MIT,runtime or build
+@next/swc-darwin-arm64,16.5.3,MIT,runtime or build
+@next/swc-darwin-x64,16.5.3,MIT,runtime or build
+@next/swc-linux-arm64-gnu,16.5.3,MIT,runtime or build
+@next/swc-linux-arm64-musl,16.5.3,MIT,runtime or build
+@next/swc-linux-x64-gnu,16.5.3,MIT,runtime or build
+@next/swc-linux-x64-musl,16.5.3,MIT,runtime or build
+@next/swc-win32-arm64-msvc,16.5.3,MIT,runtime or build
+@next/swc-win32-x64-msvc,16.5.3,MIT,runtime or build
+@nodelib/fs.scandir,2.1.5,MIT,development
+@nodelib/fs.stat,2.0.5,MIT,development
+@nodelib/fs.walk,1.2.8,MIT,development
+@nolyfill/is-core-module,1.0.39,MIT,development
+@playwright/test,1.66.1,Apache-2.0,runtime or build
+@rtsao/scc,1.1.0,MIT,development
+@swc/helpers,0.5.24,Apache-2.0,runtime or build
+@tailwindcss/node,4.3.5,MIT,development
+@tailwindcss/oxide,4.3.5,MIT,development
+@tailwindcss/oxide-android-arm64,4.3.5,MIT,development
+@tailwindcss/oxide-darwin-arm64,4.3.5,MIT,development
+@tailwindcss/oxide-darwin-x64,4.3.5,MIT,development
+@tailwindcss/oxide-freebsd-x64,4.3.5,MIT,development
+@tailwindcss/oxide-linux-arm-gnueabihf,4.3.5,MIT,development
+@tailwindcss/oxide-linux-arm64-gnu,4.3.5,MIT,development
+@tailwindcss/oxide-linux-arm64-musl,4.3.5,MIT,development
+@tailwindcss/oxide-linux-x64-gnu,4.3.5,MIT,development
+@tailwindcss/oxide-linux-x64-musl,4.3.5,MIT,development
+@tailwindcss/oxide-wasm32-wasi,4.3.5,MIT,development
+@emnapi/core,1.11.3,MIT,development
+@emnapi/runtime,1.11.3,MIT,development
+@emnapi/wasi-threads,1.2.3,MIT,development
+@napi-rs/wasm-runtime,1.2.2,MIT,development
+@tybys/wasm-util,0.10.3,MIT,development
+tslib,2.8.1,0BSD,development
+@tailwindcss/oxide-win32-arm64-msvc,4.3.5,MIT,development
+@tailwindcss/oxide-win32-x64-msvc,4.3.5,MIT,development
+@tailwindcss/postcss,4.3.5,MIT,development
+@tesseract.js-data/eng,1.0.0,MIT,development
+@types/estree,1.0.11,MIT,development
+@types/json-schema,7.0.15,MIT,development
+@types/json5,0.0.29,MIT,development
+@types/node,24.19.5,MIT,development
+@types/pg,8.23.1,MIT,development
+@types/react,19.3.4,MIT,runtime or build
+@types/react-dom,19.3.0,MIT,development
+@typescript-eslint/eslint-plugin,8.76.0,MIT,development
+ignore,7.0.18,MIT,development
+@typescript-eslint/parser,8.76.0,MIT,development
+@typescript-eslint/project-service,8.76.0,MIT,development
+@typescript-eslint/scope-manager,8.76.0,MIT,development
+@typescript-eslint/tsconfig-utils,8.76.0,MIT,development
+@typescript-eslint/type-utils,8.76.0,MIT,development
+@typescript-eslint/types,8.76.0,MIT,development
+@typescript-eslint/typescript-estree,8.76.0,MIT,development
+balanced-match,4.0.4,MIT,development
+brace-expansion,5.1.6,MIT,development
+minimatch,11.0.19,BlueOak-1.0.0,development
+semver,7.8.6,ISC,development
+@typescript-eslint/utils,8.76.0,MIT,development
+@typescript-eslint/visitor-keys,8.76.0,MIT,development
+eslint-visitor-keys,5.0.1,Apache-2.0,development
+@typescript/typescript-aix-ppc64,7.1.2,Apache-2.0,development
+@typescript/typescript-android-arm64,7.1.2,Apache-2.0,development
+@typescript/typescript-darwin-arm64,7.1.2,Apache-2.0,development
+@typescript/typescript-darwin-x64,7.1.2,Apache-2.0,development
+@typescript/typescript-freebsd-arm64,7.1.2,Apache-2.0,development
+@typescript/typescript-freebsd-x64,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-arm,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-arm64,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-loong64,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-mips64el,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-ppc64,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-riscv64,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-s390x,7.1.2,Apache-2.0,development
+@typescript/typescript-linux-x64,7.1.2,Apache-2.0,development
+@typescript/typescript-netbsd-arm64,7.1.2,Apache-2.0,development
+@typescript/typescript-netbsd-x64,7.1.2,Apache-2.0,development
+@typescript/typescript-openbsd-arm64,7.1.2,Apache-2.0,development
+@typescript/typescript-openbsd-x64,7.1.2,Apache-2.0,development
+@typescript/typescript-sunos-x64,7.1.2,Apache-2.0,development
+@typescript/typescript-win32-arm64,7.1.2,Apache-2.0,development
+@typescript/typescript-win32-x64,7.1.2,Apache-2.0,development
+@unrs/resolver-binding-android-arm-eabi,1.13.0,MIT,development
+@unrs/resolver-binding-android-arm64,1.13.0,MIT,development
+@unrs/resolver-binding-darwin-arm64,1.13.0,MIT,development
+@unrs/resolver-binding-darwin-x64,1.13.0,MIT,development
+@unrs/resolver-binding-freebsd-x64,1.13.0,MIT,development
+@unrs/resolver-binding-linux-arm-gnueabihf,1.13.0,MIT,development
+@unrs/resolver-binding-linux-arm-musleabihf,1.13.0,MIT,development
+@unrs/resolver-binding-linux-arm64-gnu,1.13.0,MIT,development
+@unrs/resolver-binding-linux-arm64-musl,1.13.0,MIT,development
+@unrs/resolver-binding-linux-loong64-gnu,1.13.0,MIT,development
+@unrs/resolver-binding-linux-loong64-musl,1.13.0,MIT,development
+@unrs/resolver-binding-linux-ppc64-gnu,1.13.0,MIT,development
+@unrs/resolver-binding-linux-riscv64-gnu,1.13.0,MIT,development
+@unrs/resolver-binding-linux-riscv64-musl,1.13.0,MIT,development
+@unrs/resolver-binding-linux-s390x-gnu,1.13.0,MIT,development
+@unrs/resolver-binding-linux-x64-gnu,1.13.0,MIT,development
+@unrs/resolver-binding-linux-x64-musl,1.13.0,MIT,development
+@unrs/resolver-binding-openharmony-arm64,1.13.0,MIT,development
+@unrs/resolver-binding-win32-arm64-msvc,1.13.0,MIT,development
+@unrs/resolver-binding-win32-ia32-msvc,1.13.0,MIT,development
+@unrs/resolver-binding-win32-x64-msvc,1.13.0,MIT,development
+acorn,8.19.2,MIT,development
+acorn-jsx,5.3.2,MIT,development
+ajv,8.20.0,MIT,runtime or build
+ansi-styles,4.3.0,MIT,development
+argparse,2.0.1,Python-2.0,development
+aria-query,5.3.2,Apache-2.0,development
+array-buffer-byte-length,1.0.2,MIT,development
+array-includes,3.2.1,MIT,development
+array.prototype.findlast,1.2.5,MIT,development
+array.prototype.findlastindex,1.2.6,MIT,development
+array.prototype.flat,1.3.3,MIT,development
+array.prototype.flatmap,1.3.3,MIT,development
+array.prototype.tosorted,1.1.4,MIT,development
+arraybuffer.prototype.slice,1.0.4,MIT,development
+ast-types-flow,0.0.8,MIT,development
+async-function,1.0.0,MIT,development
+available-typed-arrays,1.0.7,MIT,development
+axe-core,4.14.1,MPL-2.0,development
+axobject-query,4.1.0,Apache-2.0,development
+balanced-match,1.0.2,MIT,development
+baseline-browser-mapping,2.11.45,Apache-2.0,runtime or build
+bmp-js,0.1.0,MIT,development
+brace-expansion,1.1.22,MIT,development
+braces,3.0.3,MIT,development
+browserslist,4.29.6,MIT,development
+call-bind,1.0.9,MIT,development
+call-bind-apply-helpers,1.0.2,MIT,development
+call-bound,1.0.4,MIT,development
+callsites,3.1.0,MIT,development
+caniuse-lite,1.0.30001835,CC-BY-4.0,runtime or build
+chalk,4.1.2,MIT,development
+client-only,0.0.1,MIT,runtime or build
+color-convert,2.0.1,MIT,development
+color-name,1.1.4,MIT,development
+concat-map,0.0.1,MIT,development
+convert-source-map,2.0.0,MIT,development
+cross-spawn,7.1.2,MIT,development
+csstype,3.2.4,MIT,runtime or build
+damerau-levenshtein,1.0.8,BSD-2-Clause,development
+data-view-buffer,1.0.2,MIT,development
+data-view-byte-length,1.0.2,MIT,development
+data-view-byte-offset,1.0.1,MIT,development
+debug,4.4.3,MIT,development
+deep-is,0.1.4,MIT,development
+define-data-property,1.1.4,MIT,development
+define-properties,1.2.1,MIT,development
+detect-libc,2.1.2,Apache-2.0,runtime or build
+dexie,4.4.7,Apache-2.0,runtime or build
+doctrine,2.1.0,Apache-2.0,development
+dunder-proto,1.0.1,MIT,development
+electron-to-chromium,1.5.513,ISC,development
+emoji-regex,9.2.2,MIT,development
+enhanced-resolve,5.27.3,MIT,development
+es-abstract,1.24.2,MIT,development
+es-abstract-get,1.0.0,MIT,development
+es-define-property,1.0.1,MIT,development
+es-errors,1.3.0,MIT,development
+es-iterator-helpers,1.4.0,MIT,development
+es-object-atoms,1.1.2,MIT,development
+es-set-tostringtag,2.1.0,MIT,development
+es-shim-unscopables,1.1.0,MIT,development
+es-to-primitive,1.3.4,MIT,development
+esbuild,0.28.2,MIT,development
+escalade,3.2.0,MIT,development
+escape-string-regexp,4.0.0,MIT,development
+eslint,9.39.2,MIT,development
+eslint-config-next,16.5.3,MIT,development
+globals,16.4.0,MIT,development
+eslint-import-resolver-node,0.3.10,MIT,development
+debug,3.2.7,MIT,development
+eslint-import-resolver-typescript,3.10.1,ISC,development
+eslint-module-utils,2.14.0,MIT,development
+debug,3.2.7,MIT,development
+eslint-plugin-import,2.32.0,MIT,development
+debug,3.2.7,MIT,development
+eslint-plugin-jsx-a11y,6.10.2,MIT,development
+eslint-plugin-react,7.37.5,MIT,development
+eslint-plugin-react-hooks,7.1.1,MIT,development
+eslint-scope,8.4.0,BSD-2-Clause,development
+eslint-visitor-keys,4.2.1,Apache-2.0,development
+ajv,6.15.0,MIT,development
+json-schema-traverse,0.4.1,MIT,development
+espree,10.4.0,BSD-2-Clause,development
+esquery,1.7.0,BSD-3-Clause,development
+esrecurse,4.3.0,BSD-2-Clause,development
+estraverse,5.3.0,BSD-2-Clause,development
+esutils,2.0.3,BSD-2-Clause,development
+fake-indexeddb,6.2.9,Apache-2.0,development
+fast-deep-equal,3.1.3,MIT,runtime or build
+fast-glob,3.3.1,MIT,development
+glob-parent,5.1.2,ISC,development
+fast-json-stable-stringify,2.1.0,MIT,development
+fast-levenshtein,2.0.6,MIT,development
+fast-uri,3.1.9,BSD-3-Clause,runtime or build
+fastq,1.20.5,ISC,development
+file-entry-cache,8.0.0,MIT,development
+fill-range,7.1.1,MIT,development
+find-up,5.0.0,MIT,development
+flat-cache,4.0.1,MIT,development
+flatted,3.6.1,ISC,development
+for-each,0.3.5,MIT,development
+framer-motion,15.0.3,MIT,runtime or build
+fsevents,2.3.3,MIT,development
+function-bind,1.1.2,MIT,development
+function.prototype.name,1.2.0,MIT,development
+functions-have-names,1.2.3,MIT,development
+generator-function,2.0.1,MIT,development
+gensync,1.0.0-beta.2,MIT,development
+get-intrinsic,1.3.0,MIT,development
+get-proto,1.0.1,MIT,development
+get-symbol-description,1.1.0,MIT,development
+get-tsconfig,4.14.8,MIT,development
+glob-parent,6.0.2,ISC,development
+globals,14.0.0,MIT,development
+globalthis,1.0.4,MIT,development
+gopd,1.2.0,MIT,development
+graceful-fs,4.2.12,BlueOak-1.0.0,development
+has-bigints,1.1.0,MIT,development
+has-flag,4.0.0,MIT,development
+has-property-descriptors,1.0.2,MIT,development
+has-proto,1.2.0,MIT,development
+has-symbols,1.1.0,MIT,development
+has-tostringtag,1.0.2,MIT,development
+hasown,2.0.4,MIT,development
+hermes-estree,0.25.1,MIT,development
+hermes-parser,0.25.1,MIT,development
+idb-keyval,6.3.0,Apache-2.0,development
+ignore,5.3.2,MIT,development
+import-fresh,3.3.1,MIT,development
+imurmurhash,0.1.4,MIT,development
+internal-slot,1.1.0,MIT,development
+is-array-buffer,3.0.5,MIT,development
+is-async-function,2.1.1,MIT,development
+is-bigint,1.1.0,MIT,development
+is-boolean-object,1.2.2,MIT,development
+is-bun-module,2.0.0,MIT,development
+semver,7.8.6,ISC,development
+is-callable,1.2.7,MIT,development
+is-core-module,2.19.0,MIT,development
+is-data-view,1.0.3,MIT,development
+is-date-object,1.1.0,MIT,development
+is-document.all,1.0.0,MIT,development
+is-extglob,2.1.1,MIT,development
+is-finalizationregistry,1.1.1,MIT,development
+is-generator-function,1.1.2,MIT,development
+is-glob,4.0.3,MIT,development
+is-map,2.0.3,MIT,development
+is-negative-zero,2.0.3,MIT,development
+is-number,7.0.0,MIT,development
+is-number-object,1.1.1,MIT,development
+is-regex,1.2.1,MIT,development
+is-set,2.0.3,MIT,development
+is-shared-array-buffer,1.0.4,MIT,development
+is-string,1.1.1,MIT,development
+is-symbol,1.1.1,MIT,development
+is-typed-array,1.1.15,MIT,development
+is-url,1.2.4,MIT,development
+is-weakmap,2.0.2,MIT,development
+is-weakref,1.1.1,MIT,development
+is-weakset,2.0.4,MIT,development
+isarray,2.0.5,MIT,development
+isexe,2.0.0,ISC,development
+iterator.prototype,1.1.5,MIT,development
+jiti,2.7.0,MIT,development
+js-tokens,4.0.0,MIT,development
+js-yaml,4.3.3,MIT,development
+jsesc,3.1.0,MIT,development
+json-buffer,3.0.1,MIT,development
+json-schema-traverse,1.0.0,MIT,runtime or build
+json-stable-stringify-without-jsonify,1.0.1,MIT,development
+json5,2.2.3,MIT,development
+jsx-ast-utils,3.3.5,MIT,development
+keyv,4.5.4,MIT,development
+language-subtag-registry,0.3.23,CC0-1.0,development
+language-tags,1.0.9,MIT,development
+levn,0.4.1,MIT,development
+lightningcss,1.33.0,MPL-2.0,development
+lightningcss-android-arm64,1.33.0,MPL-2.0,development
+lightningcss-darwin-arm64,1.33.0,MPL-2.0,development
+lightningcss-darwin-x64,1.33.0,MPL-2.0,development
+lightningcss-freebsd-x64,1.33.0,MPL-2.0,development
+lightningcss-linux-arm-gnueabihf,1.33.0,MPL-2.0,development
+lightningcss-linux-arm64-gnu,1.33.0,MPL-2.0,development
+lightningcss-linux-arm64-musl,1.33.0,MPL-2.0,development
+lightningcss-linux-x64-gnu,1.33.0,MPL-2.0,development
+lightningcss-linux-x64-musl,1.33.0,MPL-2.0,development
+lightningcss-win32-arm64-msvc,1.33.0,MPL-2.0,development
+lightningcss-win32-x64-msvc,1.33.0,MPL-2.0,development
+locate-path,6.0.0,MIT,development
+lodash.merge,4.6.2,MIT,development
+loose-envify,1.4.0,MIT,development
+lru-cache,5.1.1,ISC,development
+lucide-react,1.94.0,ISC,runtime or build
+magic-string,1.5.1,MIT,development
+math-intrinsics,1.1.0,MIT,development
+merge2,1.4.1,MIT,development
+micromatch,4.0.8,MIT,development
+minimatch,3.1.5,ISC,development
+minimist,1.2.8,MIT,development
+motion,15.0.3,MIT,runtime or build
+motion-dom,15.0.3,MIT,runtime or build
+motion-utils,15.0.0,MIT,runtime or build
+ms,2.1.3,MIT,development
+nanoid,3.3.20,MIT,runtime or build
+napi-postinstall,0.3.8,MIT,development
+natural-compare,1.4.0,MIT,development
+next,16.5.3,MIT,runtime or build
+postcss,8.5.23,MIT,runtime or build
+node-exports-info,1.6.2,MIT,development
+node-fetch,2.7.0,MIT,development
+node-releases,2.0.70,MIT,development
+normalize-path,3.0.0,MIT,development
+object-assign,4.1.1,MIT,development
+object-inspect,1.14.0,MIT,development
+object-keys,1.1.1,MIT,development
+object.assign,4.1.7,MIT,development
+object.entries,1.1.9,MIT,development
+object.fromentries,2.0.8,MIT,development
+object.groupby,1.0.3,MIT,development
+object.values,1.2.1,MIT,development
+opencollective-postinstall,2.0.3,MIT,development
+optionator,0.9.4,MIT,development
+own-keys,1.0.2,MIT,development
+p-limit,3.1.0,MIT,development
+p-locate,5.0.0,MIT,development
+parent-module,1.0.1,MIT,development
+path-exists,4.0.0,MIT,development
+path-key,3.1.1,MIT,development
+path-parse,1.0.7,MIT,development
+pdfjs-dist,6.5.438,Apache-2.0,development
+pg,8.23.1,MIT,runtime or build
+pg-cloudflare,1.4.1,MIT,runtime or build
+pg-connection-string,2.14.1,MIT,runtime or build
+pg-int8,1.0.1,ISC,runtime or build
+pg-pool,3.14.0,MIT,runtime or build
+pg-protocol,1.16.1,MIT,runtime or build
+pg-types,2.2.0,MIT,runtime or build
+pgpass,1.0.5,MIT,runtime or build
+picocolors,1.1.1,ISC,runtime or build
+picomatch,2.3.2,MIT,development
+playwright,1.66.1,Apache-2.0,runtime or build
+playwright-core,1.66.1,Apache-2.0,runtime or build
+possible-typed-array-names,1.1.0,MIT,development
+postcss,8.5.35,MIT,development
+postgres-array,2.0.0,MIT,runtime or build
+postgres-bytea,1.0.1,MIT,runtime or build
+postgres-date,1.0.7,MIT,runtime or build
+postgres-interval,1.2.0,MIT,runtime or build
+prelude-ls,1.2.1,MIT,development
+prop-types,15.8.1,MIT,development
+punycode,2.3.1,MIT,development
+queue-microtask,1.2.3,MIT,development
+react,19.3.1,MIT,runtime or build
+react-dom,19.3.1,MIT,runtime or build
+react-is,16.13.1,MIT,development
+reflect.getprototypeof,1.0.10,MIT,development
+regenerator-runtime,0.13.11,MIT,development
+regexp.prototype.flags,1.5.4,MIT,development
+require-from-string,2.0.2,MIT,runtime or build
+resolve,2.0.0-next.7,MIT,development
+resolve-from,4.0.0,MIT,development
+resolve-pkg-maps,1.0.0,MIT,development
+reusify,1.1.0,MIT,development
+run-parallel,1.2.0,MIT,development
+safe-array-concat,1.1.4,MIT,development
+safe-push-apply,1.0.0,MIT,development
+safe-regex-test,1.1.0,MIT,development
+safe-stable-stringify,2.5.0,MIT,development
+scheduler,0.28.0,MIT,runtime or build
+semver,6.3.2,ISC,development
+set-function-length,1.2.2,MIT,development
+set-function-name,2.0.2,MIT,development
+set-proto,1.0.0,MIT,development
+sharp,0.35.6,Apache-2.0,runtime or build
+semver,7.8.6,ISC,runtime or build
+shebang-command,2.0.0,MIT,development
+shebang-regex,3.0.0,MIT,development
+side-channel,1.1.1,MIT,development
+side-channel-list,1.0.1,MIT,development
+side-channel-map,1.0.1,MIT,development
+side-channel-weakmap,1.0.2,MIT,development
+source-map-js,1.3.0,BSD-3-Clause,runtime or build
+split2,4.2.0,ISC,runtime or build
+stable-hash,0.0.5,MIT,development
+stop-iteration-iterator,1.1.0,MIT,development
+string.prototype.includes,2.0.1,MIT,development
+string.prototype.matchall,4.1.0,MIT,development
+string.prototype.repeat,1.0.0,MIT,development
+string.prototype.trim,1.2.11,MIT,development
+string.prototype.trimend,1.0.10,MIT,development
+string.prototype.trimstart,1.0.8,MIT,development
+strip-bom,3.0.0,MIT,development
+strip-json-comments,3.1.1,MIT,development
+styled-jsx,5.1.6,MIT,runtime or build
+supports-color,7.2.0,MIT,development
+supports-preserve-symlinks-flag,1.0.0,MIT,development
+tailwindcss,4.3.5,MIT,development
+tapable,2.3.6,MIT,development
+tesseract.js,7.0.0,Apache-2.0,development
+tesseract.js-core,6.1.2,Apache-2.0,development
+tesseract.js-core,7.0.0,Apache-2.0,development
+tinyglobby,0.2.17,MIT,development
+fdir,6.5.0,MIT,development
+picomatch,4.0.7,MIT,development
+to-regex-range,5.0.1,MIT,development
+tr46,0.0.3,MIT,development
+ts-api-utils,2.5.0,MIT,development
+ts-json-schema-generator,3.0.0,MIT,development
+typescript,7.1.2,Apache-2.0,development
+tsconfig-paths,3.15.0,MIT,development
+json5,1.0.2,MIT,development
+tslib,2.9.1,0BSD,runtime or build
+tsx,4.23.16,MIT,development
+type-check,0.4.0,MIT,development
+typed-array-buffer,1.0.3,MIT,development
+typed-array-byte-length,1.0.3,MIT,development
+typed-array-byte-offset,1.0.5,MIT,development
+typed-array-length,1.0.8,MIT,development
+typescript,6.0.3,Apache-2.0,development
+typescript-eslint,8.76.0,MIT,development
+unbox-primitive,1.1.0,MIT,development
+undici-types,7.24.6,MIT,development
+unrs-resolver,1.13.0,MIT,development
+update-browserslist-db,1.4.0,MIT,development
+uri-js,4.4.1,BSD-2-Clause,development
+wasm-feature-detect,1.10.1,Apache-2.0,development
+webidl-conversions,3.0.1,BSD-2-Clause,development
+whatwg-url,5.0.0,MIT,development
+which,2.0.2,ISC,development
+which-boxed-primitive,1.1.1,MIT,development
+which-builtin-type,1.2.1,MIT,development
+which-collection,1.0.2,MIT,development
+which-typed-array,1.1.24,MIT,development
+word-wrap,1.2.5,MIT,development
+xtend,4.0.2,MIT,runtime or build
+yallist,3.1.1,ISC,development
+yocto-queue,0.1.0,MIT,development
+zlibjs,0.3.1,MIT,development
+zod,4.6.7,MIT,development
+zod-validation-error,4.0.2,MIT,development

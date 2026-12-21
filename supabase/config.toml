@@ -1,0 +1,16 @@
+project_id = "northstar27-test"
+[auth]
+enabled = true
+site_url = "http://localhost:3200"
+additional_redirect_urls = ["http://localhost:3200/auth/callback"]
+enable_signup = false
+enable_anonymous_sign_ins = false
+[auth.email]
+enable_signup = false
+enable_confirmations = true
+[auth.email.template.invite]
+subject = "Set up your NORTHSTAR 27 planner"
+content_path = "./supabase/templates/invite.html"
+[auth.email.template.recovery]
+subject = "Reset your NORTHSTAR 27 password"
+content_path = "./supabase/templates/recovery.html"

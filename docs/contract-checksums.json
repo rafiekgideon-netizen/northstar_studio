@@ -1,0 +1,23 @@
+{
+  "schemas/ack-v1.json": "a2035aac74e25b53fec552c92b2237606b5a02bc096d7d6b94cdd3607150e189",
+  "schemas/backup-v1.json": "624c84f3ac6a88ec324bfd67688cda90a17bba8b247af555f707979dc4a1b64e",
+  "schemas/batch-v1.json": "1c93acfe8a318c860daa37a30ca6a519d42a78d45358d8f089e4e23f226245e1",
+  "schemas/proposal-v1.json": "957ffac3ed4d788b35e4a720332ebe585fc8c50ef3f16956a9d0e41e201e0ae4",
+  "schemas/pull-v1.json": "d1f59bdae97f69c9fefe8dcfe6a2d4cd42b1d4f271a669db9224c133f60151a7",
+  "src/contract/board.ts": "dcbd14a1f65287e0714f75cfff260f862f33729e3eb72664191dd4e4dcf7a833",
+  "src/contract/budget.ts": "0964238a5caef29b61b1ebd57eef358943fbcfcce5f5c5472e63aff756670429",
+  "src/contract/calendar.ts": "ff82b9910a6f2cdb7d62d70434d8a7cae87e24e5676858ea1e7ed6db7c48bad9",
+  "src/contract/goal.ts": "4e4c99dacb1b66f19850369e290d25b02f0803104ab2de26821e22ba31634bc0",
+  "src/contract/outbox.ts": "a7698cf734c9ce8c2e23c8083839c7f7f4bb6286365f8cc136972c35fc025afa",
+  "src/contract/review.ts": "73909c461ff0450441adf2d25ae86889c076394f3a184f190e6cc48f19e585b4",
+  "src/db/planner-db.ts": "268c7e6a0bfdd794fd240962aa7c12657cf3229b9d164861d19ecbbad0406e3e",
+  "src/types/planner.ts": "4211b26af6fa5020f2c1204a468d18b10b4577d029fca39aafcd3d5cc13cb6c2",
+  "tests/backup-support.ts": "6a7dfd71941b1a5681990f4f222d307f08a74a92cafe078130762d7c58674308",
+  "tests/backup.test.ts": "98a67aad0b4675e5675620b231e96d4d8f3e752601b97d4609f812cf0ff1168e",
+  "tests/board.test.ts": "98ccd35b580b5049438f2927b69b81a999debf7183d437280e1f778203083cbe",
+  "tests/budget.test.ts": "96314e1b49c1d9ec09d0baff763ca15414896c3b62eb6bb000f57350260ba837",
+  "tests/calendar.test.ts": "33897992470a7d8502fc099fa07857771cd15fea7bad3b4c46db180178996f77",
+  "tests/database.test.ts": "809de26bd7056b07569e562a3f193be2766257e924fbfa4f636ad59f5d7983fa",
+  "tests/goal.test.ts": "0e0371f14d088a320b8275af9da6472d3b5cc792d7baef44cc16d5ccf8436341",
+  "tests/outbox.test.ts": "03a558aa11b7c4b8ee4d10348c24e59ffeb841cbec7a1319487aa1df83e80d7d"
+}

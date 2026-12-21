@@ -1,0 +1,1848 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/Extension",
+  "definitions": {
+    "Extension": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "const": "finance"
+            },
+            "value": {
+              "$ref": "#/definitions/FinanceState"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "createdAt",
+            "deletedAt",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "revision",
+            "updatedAt",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "const": "imports"
+            },
+            "value": {
+              "$ref": "#/definitions/ImportState"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "createdAt",
+            "deletedAt",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "revision",
+            "updatedAt",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "const": "capacity"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "createdAt",
+            "deletedAt",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "revision",
+            "updatedAt",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "const": "layouts"
+            },
+            "value": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/SectionId"
+                }
+              }
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "createdAt",
+            "deletedAt",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "revision",
+            "updatedAt",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "const": "reviewPlans"
+            },
+            "value": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/ReviewPlan"
+              }
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "createdAt",
+            "deletedAt",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "revision",
+            "updatedAt",
+            "value"
+          ]
+        }
+      ]
+    },
+    "FinanceState": {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "object",
+          "properties": {
+            "ownerSalary": {
+              "type": "string"
+            },
+            "partnerSalary": {
+              "type": "string"
+            },
+            "laisDraw": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ownerSalary",
+            "partnerSalary",
+            "laisDraw"
+          ],
+          "additionalProperties": false
+        },
+        "extras": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CashEvent"
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BudgetEdit"
+          }
+        },
+        "labelHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LabelEdit"
+          }
+        }
+      },
+      "required": [
+        "labels",
+        "extras",
+        "history",
+        "labelHistory"
+      ],
+      "additionalProperties": false
+    },
+    "CashEvent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "other",
+            "split",
+            "internal"
+          ]
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "type": "number"
+        },
+        "merchant": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "planId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pairRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "kind",
+        "lastOpId",
+        "merchant",
+        "note",
+        "ownerId",
+        "pairRef",
+        "planId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Id": {
+      "type": "string",
+      "description": "NORTHSTAR 27 v4 · Stage 2. Units and identifiers are valid only after boundary validation.",
+      "pattern": "^[a-zA-Z0-9:_-]{1,256}$"
+    },
+    "OwnerId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,96}$"
+    },
+    "Instant": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "DateKey": {
+      "type": "string",
+      "pattern": "^2027-(?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12][0-9]|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))$"
+    },
+    "BudgetEdit": {
+      "type": "object",
+      "properties": {
+        "opId": {
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/definitions/Instant"
+        },
+        "table": {
+          "type": "string",
+          "enum": [
+            "budgetMonths",
+            "incomePlans",
+            "incomeReceipts",
+            "budgetCategories",
+            "allocations",
+            "billRules",
+            "bills",
+            "expenses",
+            "refunds",
+            "reserveSnapshots",
+            "reserveTransfers",
+            "runwayScenarios",
+            "extras"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BudgetMonth"
+            },
+            {
+              "$ref": "#/definitions/IncomePlan"
+            },
+            {
+              "$ref": "#/definitions/IncomeReceipt"
+            },
+            {
+              "$ref": "#/definitions/BudgetCategory"
+            },
+            {
+              "$ref": "#/definitions/Allocation"
+            },
+            {
+              "$ref": "#/definitions/BillRule"
+            },
+            {
+              "$ref": "#/definitions/Bill"
+            },
+            {
+              "$ref": "#/definitions/Expense"
+            },
+            {
+              "$ref": "#/definitions/Refund"
+            },
+            {
+              "$ref": "#/definitions/ReserveSnapshot"
+            },
+            {
+              "$ref": "#/definitions/ReserveTransfer"
+            },
+            {
+              "$ref": "#/definitions/RunwayScenario"
+            },
+            {
+              "$ref": "#/definitions/CashEvent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BudgetMonth"
+            },
+            {
+              "$ref": "#/definitions/IncomePlan"
+            },
+            {
+              "$ref": "#/definitions/IncomeReceipt"
+            },
+            {
+              "$ref": "#/definitions/BudgetCategory"
+            },
+            {
+              "$ref": "#/definitions/Allocation"
+            },
+            {
+              "$ref": "#/definitions/BillRule"
+            },
+            {
+              "$ref": "#/definitions/Bill"
+            },
+            {
+              "$ref": "#/definitions/Expense"
+            },
+            {
+              "$ref": "#/definitions/Refund"
+            },
+            {
+              "$ref": "#/definitions/ReserveSnapshot"
+            },
+            {
+              "$ref": "#/definitions/ReserveTransfer"
+            },
+            {
+              "$ref": "#/definitions/RunwayScenario"
+            },
+            {
+              "$ref": "#/definitions/CashEvent"
+            }
+          ]
+        }
+      },
+      "required": [
+        "opId",
+        "at",
+        "table",
+        "id",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetMonth": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "openingCashCents": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Cents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "earmarkedCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "drawEnabled": {
+          "type": "boolean"
+        },
+        "essentialsReviewed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "drawEnabled",
+        "earmarkedCents",
+        "essentialsReviewed",
+        "id",
+        "lastOpId",
+        "month",
+        "openingCashCents",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "description": "Private monthly inputs. Null means unknown, including household cash at opening."
+    },
+    "MonthKey": {
+      "type": "string",
+      "pattern": "^2027-(0[1-9]|1[0-2])$"
+    },
+    "Cents": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "IncomePlan": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "source": {
+          "$ref": "#/definitions/IncomeSource"
+        },
+        "expectedCents": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Cents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recurringConfirmed": {
+          "type": "boolean"
+        },
+        "nominalDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "overrideDate": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DateKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minuteOfDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "expectedCents",
+        "id",
+        "lastOpId",
+        "minuteOfDay",
+        "month",
+        "nominalDay",
+        "overrideDate",
+        "ownerId",
+        "recurringConfirmed",
+        "revision",
+        "source",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "IncomeSource": {
+      "type": "string",
+      "enum": [
+        "ownerSalary",
+        "partnerSalary",
+        "laisDraw"
+      ]
+    },
+    "IncomeReceipt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "planId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "planId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetCategory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "group": {
+          "$ref": "#/definitions/BudgetGroup"
+        },
+        "label": {
+          "type": "string"
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "archived",
+        "createdAt",
+        "deletedAt",
+        "group",
+        "id",
+        "label",
+        "lastOpId",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetGroup": {
+      "type": "string",
+      "enum": [
+        "fixedEssentials",
+        "debtSavings",
+        "variable"
+      ]
+    },
+    "Allocation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "essentialCents": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Cents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rollover": {
+          "type": "boolean"
+        },
+        "rolloverOverrides": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "deletedAt",
+        "essentialCents",
+        "id",
+        "lastOpId",
+        "month",
+        "ownerId",
+        "revision",
+        "rollover",
+        "rolloverOverrides",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "BillRule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "firstMonth": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "lastMonth": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "nominalDay": {
+          "type": "number"
+        },
+        "minuteOfDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "deletedAt",
+        "firstMonth",
+        "id",
+        "label",
+        "lastMonth",
+        "lastOpId",
+        "minuteOfDay",
+        "nominalDay",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Bill": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "ruleId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "dueDate": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DateKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minuteOfDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "overridden": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "deletedAt",
+        "dueDate",
+        "id",
+        "label",
+        "lastOpId",
+        "minuteOfDay",
+        "month",
+        "overridden",
+        "ownerId",
+        "revision",
+        "ruleId",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Expense": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "billId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "merchant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "amountCents",
+        "billId",
+        "categoryId",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "merchant",
+        "note",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Refund": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "expenseId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "expenseId",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "ReserveSnapshot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "ReserveTransfer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "toReserve",
+            "fromReserve"
+          ]
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "categoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reversesId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "direction",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "reversesId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "RunwayScenario": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "label": {
+          "type": "string"
+        },
+        "draw": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "const": "exclude"
+                }
+              },
+              "required": [
+                "mode"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "const": "sustainable"
+                },
+                "netCents": {
+                  "$ref": "#/definitions/Cents"
+                }
+              },
+              "required": [
+                "mode",
+                "netCents"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "draw",
+        "id",
+        "label",
+        "lastOpId",
+        "month",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "LabelEdit": {
+      "type": "object",
+      "properties": {
+        "opId": {
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/definitions/Instant"
+        },
+        "source": {
+          "$ref": "#/definitions/IncomeSource"
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "opId",
+        "at",
+        "source",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    },
+    "ImportState": {
+      "type": "object",
+      "properties": {
+        "receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ImportReceipt"
+          }
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "receipts",
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "ImportReceipt": {
+      "type": "object",
+      "properties": {
+        "cash": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "$ref": "#/definitions/MonthKey"
+              },
+              "before": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "after": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "delta": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "month",
+              "before",
+              "after",
+              "delta"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "envelopes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "start": {
+                "$ref": "#/definitions/DateKey"
+              },
+              "end": {
+                "$ref": "#/definitions/DateKey"
+              },
+              "before": {
+                "type": "number"
+              },
+              "after": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "start",
+              "end",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "ownerId": {
+          "type": "string"
+        },
+        "batchId": {
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/definitions/Instant"
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "account": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "posted": {
+          "type": "number"
+        },
+        "linked": {
+          "type": "number"
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "rowId",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unresolved": {
+          "type": "number"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Evidence"
+          }
+        },
+        "reversedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "account",
+        "at",
+        "batchId",
+        "cash",
+        "envelopes",
+        "evidence",
+        "fingerprint",
+        "from",
+        "id",
+        "linked",
+        "ownerId",
+        "posted",
+        "reversedAt",
+        "skipped",
+        "to",
+        "total",
+        "unresolved"
+      ],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "rowId": {
+          "type": "string"
+        },
+        "page": {
+          "type": "number"
+        },
+        "line": {
+          "type": "number"
+        },
+        "transactionId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "posted",
+            "linked"
+          ]
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "type": "number"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "debit",
+            "credit"
+          ]
+        },
+        "reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "merchant": {
+          "type": "string"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IncomeSource"
+            },
+            {
+              "type": "string",
+              "const": "other"
+            },
+            {
+              "type": "string",
+              "const": ""
+            }
+          ]
+        },
+        "categoryId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "planId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "correctionFields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Correction"
+          }
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/ImportKind"
+        }
+      },
+      "required": [
+        "rowId",
+        "page",
+        "line",
+        "transactionId",
+        "revision",
+        "action",
+        "date",
+        "amountCents",
+        "direction",
+        "reference",
+        "merchant",
+        "owner",
+        "categoryId",
+        "planId",
+        "note",
+        "correctionFields",
+        "resolution",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "Correction": {
+      "type": "string",
+      "enum": [
+        "date",
+        "direction",
+        "merchant",
+        "currency",
+        "amountCents",
+        "reference",
+        "balanceCents",
+        "excerpt"
+      ]
+    },
+    "ImportKind": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "income",
+        "expense",
+        "refund",
+        "transfer",
+        "skip"
+      ],
+      "description": "Session-only models. None of this goes into the proposal codec or a browser store."
+    },
+    "SectionId": {
+      "type": "string",
+      "enum": [
+        "score",
+        "funds",
+        "quick",
+        "actions",
+        "commitments",
+        "outstanding",
+        "focus",
+        "week",
+        "household",
+        "brief",
+        "vision",
+        "review",
+        "momentum"
+      ]
+    },
+    "ReviewPlan": {
+      "type": "object",
+      "properties": {
+        "recovery": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DateKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "priority": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "$ref": "#/definitions/DateKey"
+              },
+              "minute": {
+                "type": "number"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "date",
+              "minute",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "recovery",
+        "priority"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

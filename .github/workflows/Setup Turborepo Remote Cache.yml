@@ -1,0 +1,13 @@
+- name: Setup Turborepo Remote Cache
+  # You may pin to the exact commit or the version.
+  # uses: vercel/setup-turborepo-remote-cache-action@49d7b1b46ba4c9251e1977986bfe18336feabc8f
+  uses: vercel/setup-turborepo-remote-cache-action@v1.1.0
+  with:
+    # Vercel team ID or slug (e.g., "team_123…" or "my-team")
+    team: 
+    # Custom audience to use (must match your Vercel team's OIDC policy)
+    audience: # optional
+    # OIDC policy ID to use (disambiguates when more than one of your team's policies could match the OIDC token)
+    policy: # optional
+    # Revoke the Turborepo access token when the job finishes
+    revoke: # optional, default is true

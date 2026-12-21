@@ -1,0 +1,308 @@
+/* Private statement workspace. Keep labels and amounts readable when the sheet narrows. */
+.im-root,
+.im-foot {
+  --im-accent: var(--color-budget);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.im-root {
+  font-size: 1rem;
+  line-height: 1.4375;
+  --gap: 16px;
+}
+.im-root:focus {
+  outline: none;
+}
+.im-root :where(p:not(.error, .im-warning, .im-status), small) {
+  color: var(--color-secondary);
+}
+.im-root :where(.stack, .im-grid, .im-lines, .im-text) > * {
+  min-width: 0;
+}
+.im-root progress {
+  accent-color: var(--color-budget);
+}
+.im-root progress {
+  width: 100%;
+}
+.im-root ul {
+  padding-inline-start: 1rem;
+  list-style: disc;
+  font-size: 0.875rem;
+}
+.im-root li + li {
+  margin-top: 6px;
+}
+.im-root h3 {
+  font-size: 1.125rem;
+}
+.im-root .im-heading {
+  font-size: 1.35rem;
+  margin-block: 4px;
+}
+.im-root .im-warning,
+.im-root small.im-warning {
+  color: var(--color-negative);
+}
+.im-drop,
+.im-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.im-overview {
+  border-block: 1px solid var(--color-line);
+  padding-block: 12px;
+}
+.im-drop {
+  justify-items: center;
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--color-control);
+}
+@media (hover: none), (pointer: coarse) {
+  .im-drop-hint {
+    display: none;
+  }
+  .im-drop {
+    border: 0;
+    background: var(--color-surface-2);
+  }
+}
+.im-notice .im-lifetime {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 700;
+  margin-top: 8px;
+}
+.im-drop[data-drag='true'] {
+  border-color: var(--im-accent);
+  background: var(--color-selected);
+}
+.im-drop svg,
+.im-notice svg,
+.im-root [data-credit='true'],
+.im-status {
+  color: var(--im-accent);
+}
+.im-drop h3 {
+  font-size: 1.25rem;
+}
+.im-drop .btn {
+  min-width: min(190px, 100%);
+  margin-top: 6px;
+}
+.im-overview:not([data-reconcile='balanced']) .im-status {
+  color: var(--color-negative);
+}
+.im-notice,
+.im-status,
+.im-check,
+.im-buttons,
+.im-wrap,
+.im-stats,
+.im-merchant {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.im-notice {
+  align-items: flex-start;
+}
+.im-notice svg {
+  margin-top: 3px;
+}
+.im-notice h3 {
+  margin-bottom: 4px;
+}
+.im-notice p,
+.im-root .muted {
+  font-size: 0.875rem;
+}
+.im-check,
+.im-pick {
+  min-height: 48px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.im-pick {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  flex: none;
+  align-self: stretch;
+}
+.im-status {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.im-trigger,
+.im-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+.im-trigger {
+  flex: 1;
+  gap: 8px;
+  min-height: 52px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 8px;
+  border-radius: 12px;
+}
+.im-trigger small {
+  display: block;
+}
+.im-trigger:hover,
+.im-root summary:hover {
+  background: var(--color-hairline);
+}
+.im-row[data-selected='true'] {
+  border-radius: 12px;
+  background: var(--color-selected);
+}
+.im-row .im-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.im-period,
+.im-location {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--color-secondary);
+}
+.im-location span:last-child {
+  color: var(--color-muted);
+}
+.im-merchant,
+.im-wrap,
+.im-stats,
+.im-buttons {
+  flex-wrap: wrap;
+}
+.im-merchant {
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+.im-merchant strong {
+  font-weight: 500;
+  font-size: 1rem;
+  margin-left: auto;
+  text-align: end;
+}
+.im-balance-change {
+  display: block;
+  text-align: end;
+  margin-block-start: 4px;
+}
+.im-lines > .between > .mono:last-child {
+  margin-inline-start: auto;
+  text-align: end;
+}
+.im-lines > * + * {
+  border-top: 1px solid var(--color-edge);
+}
+.im-lines > .between {
+  padding-block: 12px;
+  flex-wrap: wrap;
+}
+.im-details {
+  font-size: 0.875rem;
+}
+.im-details > summary {
+  line-height: 1.55;
+  min-height: 48px;
+  padding: 12px 4px;
+  cursor: pointer;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.im-details > summary::marker {
+  color: var(--im-accent);
+}
+.im-details[open] {
+  padding-bottom: 8px;
+}
+.im-grid,
+.im-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.im-totals {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 12px;
+}
+.im-totals strong {
+  display: block;
+  font-size: clamp(1rem, 4cqi, 1.375rem);
+  letter-spacing: 0;
+}
+.im-stats {
+  gap: 8px 16px;
+  font-size: 0.875rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+.im-stats b {
+  color: var(--im-accent);
+}
+.im-buttons {
+  justify-content: flex-end;
+}
+.im-buttons .btn {
+  flex: 1 1 auto;
+  padding-inline: 12px;
+}
+.im-foot .error {
+  font-size: 0.875rem;
+  margin-bottom: 12px;
+}
+#im-booking input:is([inputmode='decimal'], [inputmode='text']) {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+.im-root :is(input, select, textarea, summary, button) {
+  scroll-margin-block: 12px;
+}
+.im-row {
+  border-radius: 12px;
+}
+.im-row:focus-within {
+  outline-offset: 2px;
+}
+.im-root .im-details + .im-details {
+  margin-top: -8px;
+}
+.im-root .im-details[open] > summary {
+  margin-bottom: 8px;
+}
+.im-draft {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-budget);
+}
+@container (min-width:27rem) {
+  .im-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .im-buttons .btn {
+    flex: 0 1 auto;
+    min-width: min(8rem, 100%);
+    padding-inline: 16px;
+  }
+}
+@container (max-width:18rem) {
+  .im-buttons .btn {
+    flex-basis: 100%;
+  }
+}

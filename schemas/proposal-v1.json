@@ -1,0 +1,473 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/ProposalEnvelope",
+  "definitions": {
+    "ProposalEnvelope": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProposedChange"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "version",
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "ProposedChange": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/definitions/Id"
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Id"
+          }
+        },
+        "reason": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/definitions/ActionSuggestion"
+        }
+      },
+      "required": [
+        "key",
+        "dependsOn",
+        "reason",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "Id": {
+      "type": "string",
+      "description": "NORTHSTAR 27 v4 · Stage 2. Units and identifiers are valid only after boundary validation.",
+      "pattern": "^[a-zA-Z0-9:_-]{1,256}$"
+    },
+    "ActionSuggestion": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "expense"
+            },
+            "date": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "categoryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "amountCents": {
+              "$ref": "#/definitions/Cents"
+            },
+            "merchant": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "date",
+            "categoryId",
+            "amountCents",
+            "merchant"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "move"
+            },
+            "occurrenceId": {
+              "$ref": "#/definitions/Id"
+            },
+            "toDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "startMinute": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "occurrenceId",
+            "toDate",
+            "startMinute"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "entry"
+            },
+            "title": {
+              "type": "string"
+            },
+            "timing": {
+              "$ref": "#/definitions/EntryTiming"
+            },
+            "pillar": {
+              "$ref": "#/definitions/Pillar"
+            },
+            "action": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "audit",
+                "pitch",
+                "prototype",
+                "other",
+                null
+              ]
+            },
+            "repeat": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/WeeklyRule"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "title",
+            "timing",
+            "pillar",
+            "action",
+            "repeat"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "result"
+            },
+            "clientId": {
+              "$ref": "#/definitions/Id"
+            },
+            "agreementId": {
+              "$ref": "#/definitions/Id"
+            },
+            "rateCents": {
+              "$ref": "#/definitions/Cents"
+            },
+            "date": {
+              "$ref": "#/definitions/DateKey"
+            }
+          },
+          "required": [
+            "kind",
+            "clientId",
+            "agreementId",
+            "rateCents",
+            "date"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "month"
+            },
+            "month": {
+              "$ref": "#/definitions/MonthKey"
+            },
+            "theme": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string"
+            },
+            "checkpoints": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/WeeklyCheckpoint"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "month",
+            "theme",
+            "priority",
+            "checkpoints"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "review"
+            },
+            "period": {
+              "$ref": "#/definitions/ReviewPeriod"
+            },
+            "startDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "period",
+            "startDate",
+            "summary"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "transferPlan"
+            },
+            "month": {
+              "$ref": "#/definitions/MonthKey"
+            },
+            "fromCategoryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "toCategoryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "amountCents": {
+              "$ref": "#/definitions/Cents"
+            }
+          },
+          "required": [
+            "kind",
+            "month",
+            "fromCategoryId",
+            "toCategoryId",
+            "amountCents"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "DateKey": {
+      "type": "string",
+      "pattern": "^2027-(?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12][0-9]|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))$"
+    },
+    "Cents": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "EntryTiming": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "undated"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "allDay"
+            },
+            "startDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "endDate": {
+              "$ref": "#/definitions/DateKey"
+            }
+          },
+          "required": [
+            "kind",
+            "startDate",
+            "endDate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "timed"
+            },
+            "startDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "startMinute": {
+              "type": "number"
+            },
+            "endDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "endMinute": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "startDate",
+            "startMinute",
+            "endDate",
+            "endMinute"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "SAST minutes, 00:00 = 0. 24:00 = 1440 is accepted only as an end."
+    },
+    "Pillar": {
+      "type": "string",
+      "enum": [
+        "lais",
+        "trading",
+        "family",
+        "fitness",
+        "dayJob",
+        "budget"
+      ]
+    },
+    "WeeklyRule": {
+      "type": "object",
+      "properties": {
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Weekday"
+          }
+        },
+        "until": {
+          "$ref": "#/definitions/DateKey"
+        }
+      },
+      "required": [
+        "weekdays",
+        "until"
+      ],
+      "additionalProperties": false
+    },
+    "Weekday": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "MonthKey": {
+      "type": "string",
+      "pattern": "^2027-(0[1-9]|1[0-2])$"
+    },
+    "WeeklyCheckpoint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "label": {
+          "type": "string"
+        },
+        "plannedAudits": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TargetLevels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "label",
+        "plannedAudits",
+        "expected"
+      ],
+      "additionalProperties": false
+    },
+    "TargetLevels": {
+      "type": "object",
+      "properties": {
+        "mrrCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "clients": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mrrCents",
+        "clients"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewPeriod": {
+      "type": "string",
+      "enum": [
+        "week",
+        "month"
+      ]
+    }
+  }
+}

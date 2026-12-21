@@ -1,0 +1,5002 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/PullPage",
+  "definitions": {
+    "PullPage": {
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "next": {
+          "type": "string"
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "opId": {
+                "$ref": "#/definitions/Id"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "$ref": "#/definitions/SavedRecord"
+                    },
+                    "serverRevision": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "record",
+                    "serverRevision"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "opId",
+              "changes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hasMore": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ownerId",
+        "after",
+        "next",
+        "batches",
+        "hasMore"
+      ],
+      "additionalProperties": false
+    },
+    "OwnerId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,96}$"
+    },
+    "Id": {
+      "type": "string",
+      "description": "NORTHSTAR 27 v4 · Stage 2. Units and identifiers are valid only after boundary validation.",
+      "pattern": "^[a-zA-Z0-9:_-]{1,256}$"
+    },
+    "SavedRecord": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "boardItems"
+            },
+            "row": {
+              "$ref": "#/definitions/BoardItem"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "boardMedia"
+            },
+            "row": {
+              "$ref": "#/definitions/BoardMedia"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "settings"
+            },
+            "row": {
+              "$ref": "#/definitions/PlannerSettings"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "seedReceipts"
+            },
+            "row": {
+              "$ref": "#/definitions/SeedReceipt"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "approvals"
+            },
+            "row": {
+              "$ref": "#/definitions/ApprovalRecord"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "cashReversals"
+            },
+            "row": {
+              "$ref": "#/definitions/CashReversal"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "reallocations"
+            },
+            "row": {
+              "$ref": "#/definitions/Reallocation"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "entries"
+            },
+            "row": {
+              "$ref": "#/definitions/Entry"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "occurrences"
+            },
+            "row": {
+              "$ref": "#/definitions/Occurrence"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "entryHistory"
+            },
+            "row": {
+              "$ref": "#/definitions/EntryHistory"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "commitments"
+            },
+            "row": {
+              "$ref": "#/definitions/Commitment"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "dayProtections"
+            },
+            "row": {
+              "$ref": "#/definitions/DayProtection"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "focusSessions"
+            },
+            "row": {
+              "$ref": "#/definitions/FocusSession"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "reviews"
+            },
+            "row": {
+              "$ref": "#/definitions/PlannerReview"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "plannerPrompts"
+            },
+            "row": {
+              "$ref": "#/definitions/PlannerPrompt"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "clients"
+            },
+            "row": {
+              "$ref": "#/definitions/Client"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "agreements"
+            },
+            "row": {
+              "$ref": "#/definitions/Agreement"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "goalResults"
+            },
+            "row": {
+              "$ref": "#/definitions/GoalResult"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "monthlyTargets"
+            },
+            "row": {
+              "$ref": "#/definitions/MonthlyTarget"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "targetRevisions"
+            },
+            "row": {
+              "$ref": "#/definitions/TargetRevision"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "budgetMonths"
+            },
+            "row": {
+              "$ref": "#/definitions/BudgetMonth"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "incomePlans"
+            },
+            "row": {
+              "$ref": "#/definitions/IncomePlan"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "incomeReceipts"
+            },
+            "row": {
+              "$ref": "#/definitions/IncomeReceipt"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "budgetCategories"
+            },
+            "row": {
+              "$ref": "#/definitions/BudgetCategory"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "allocations"
+            },
+            "row": {
+              "$ref": "#/definitions/Allocation"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "billRules"
+            },
+            "row": {
+              "$ref": "#/definitions/BillRule"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "bills"
+            },
+            "row": {
+              "$ref": "#/definitions/Bill"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "expenses"
+            },
+            "row": {
+              "$ref": "#/definitions/Expense"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "refunds"
+            },
+            "row": {
+              "$ref": "#/definitions/Refund"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "reserveSnapshots"
+            },
+            "row": {
+              "$ref": "#/definitions/ReserveSnapshot"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "reserveTransfers"
+            },
+            "row": {
+              "$ref": "#/definitions/ReserveTransfer"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "store": {
+              "type": "string",
+              "const": "runwayScenarios"
+            },
+            "row": {
+              "$ref": "#/definitions/RunwayScenario"
+            }
+          },
+          "required": [
+            "store",
+            "row"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "BoardItem": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/BoardPhoto"
+        },
+        {
+          "$ref": "#/definitions/BoardNote"
+        }
+      ]
+    },
+    "BoardPhoto": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "frame": {
+          "$ref": "#/definitions/BoardFrame"
+        },
+        "rotationDeg": {
+          "type": "number"
+        },
+        "layer": {
+          "type": "number"
+        },
+        "kind": {
+          "type": "string",
+          "const": "photo"
+        },
+        "mediaId": {
+          "$ref": "#/definitions/Id"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "crop": {
+          "$ref": "#/definitions/BoardCrop"
+        }
+      },
+      "required": [
+        "alt",
+        "createdAt",
+        "crop",
+        "deletedAt",
+        "frame",
+        "id",
+        "kind",
+        "lastOpId",
+        "layer",
+        "mediaId",
+        "month",
+        "ownerId",
+        "revision",
+        "rotationDeg",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Instant": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "MonthKey": {
+      "type": "string",
+      "pattern": "^2027-(0[1-9]|1[0-2])$"
+    },
+    "BoardFrame": {
+      "type": "object",
+      "properties": {
+        "cx": {
+          "type": "number"
+        },
+        "cy": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "cx",
+        "cy",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "description": "Relative to a fixed square artboard. Rotation is about this centre."
+    },
+    "BoardCrop": {
+      "type": "object",
+      "properties": {
+        "focalX": {
+          "type": "number"
+        },
+        "focalY": {
+          "type": "number"
+        },
+        "zoom": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "focalX",
+        "focalY",
+        "zoom"
+      ],
+      "additionalProperties": false,
+      "description": "Focal coordinates in the upright source image. Zoom is a multiplier over cover."
+    },
+    "BoardNote": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "frame": {
+          "$ref": "#/definitions/BoardFrame"
+        },
+        "rotationDeg": {
+          "type": "number"
+        },
+        "layer": {
+          "type": "number"
+        },
+        "kind": {
+          "type": "string",
+          "const": "note"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "frame",
+        "id",
+        "kind",
+        "lastOpId",
+        "layer",
+        "month",
+        "ownerId",
+        "revision",
+        "rotationDeg",
+        "text",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "BoardMedia": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "mime": {
+          "$ref": "#/definitions/BoardMime"
+        },
+        "widthPx": {
+          "type": "number"
+        },
+        "heightPx": {
+          "type": "number"
+        },
+        "byteLength": {
+          "type": "number"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "privatePath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "byteLength",
+        "createdAt",
+        "deletedAt",
+        "heightPx",
+        "id",
+        "lastOpId",
+        "mime",
+        "ownerId",
+        "privatePath",
+        "revision",
+        "sha256",
+        "updatedAt",
+        "widthPx"
+      ],
+      "additionalProperties": false,
+      "description": "Immutable encoded file. A local-only asset has a null privatePath."
+    },
+    "BoardMime": {
+      "type": "string",
+      "enum": [
+        "image/webp",
+        "image/jpeg"
+      ]
+    },
+    "PlannerSettings": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "year": {
+          "type": "number",
+          "const": 2027
+        },
+        "currency": {
+          "type": "string",
+          "const": "ZAR"
+        },
+        "timezone": {
+          "type": "string",
+          "const": "Africa/Johannesburg"
+        },
+        "locale": {
+          "type": "string",
+          "const": "en-ZA"
+        },
+        "workWindows": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "weekday": {
+                    "$ref": "#/definitions/Weekday"
+                  },
+                  "startMinute": {
+                    "type": "number"
+                  },
+                  "endMinute": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "weekday",
+                  "startMinute",
+                  "endMinute"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capacityMinutes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "outboundMinute": {
+          "type": "number"
+        },
+        "suggestedMinutes": {
+          "type": "number"
+        },
+        "heavyMinutes": {
+          "type": "number"
+        },
+        "protectedWindow": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "end": {
+              "$ref": "#/definitions/DateKey"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "lightWeekdays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Weekday"
+          }
+        },
+        "incomeLabels": {
+          "type": "object",
+          "properties": {
+            "ownerSalary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "partnerSalary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ownerSalary",
+            "partnerSalary"
+          ],
+          "additionalProperties": false
+        },
+        "preferredCategoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "haptics": {
+          "type": "boolean"
+        },
+        "reviewDay": {
+          "$ref": "#/definitions/Weekday"
+        }
+      },
+      "required": [
+        "capacityMinutes",
+        "createdAt",
+        "currency",
+        "deletedAt",
+        "haptics",
+        "heavyMinutes",
+        "id",
+        "incomeLabels",
+        "lastOpId",
+        "lightWeekdays",
+        "locale",
+        "outboundMinute",
+        "ownerId",
+        "preferredCategoryId",
+        "protectedWindow",
+        "reviewDay",
+        "revision",
+        "suggestedMinutes",
+        "timezone",
+        "updatedAt",
+        "workWindows",
+        "year"
+      ],
+      "additionalProperties": false
+    },
+    "Weekday": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "DateKey": {
+      "type": "string",
+      "pattern": "^2027-(?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12][0-9]|3[01])|(?:04|06|09|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))$"
+    },
+    "SeedReceipt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "pack": {
+          "type": "string",
+          "enum": [
+            "planner-2027",
+            "private-anchors"
+          ]
+        },
+        "version": {
+          "type": "number"
+        },
+        "installedIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Id"
+          }
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "id",
+        "installedIds",
+        "lastOpId",
+        "ownerId",
+        "pack",
+        "revision",
+        "updatedAt",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "ApprovalRecord": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "source": {
+          "$ref": "#/definitions/ProposalMode"
+        },
+        "reviewedDigest": {
+          "type": "string"
+        },
+        "approvedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "selectedKeys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Id"
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RecordRef"
+          }
+        }
+      },
+      "required": [
+        "approvedAt",
+        "changes",
+        "createdAt",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "reviewedDigest",
+        "revision",
+        "selectedKeys",
+        "source",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "ProposalMode": {
+      "type": "string",
+      "enum": [
+        "local",
+        "paste",
+        "direct"
+      ]
+    },
+    "RecordRef": {
+      "type": "object",
+      "properties": {
+        "store": {
+          "$ref": "#/definitions/ContentStore"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "store",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "ContentStore": {
+      "type": "string",
+      "enum": [
+        "boardItems",
+        "boardMedia",
+        "settings",
+        "seedReceipts",
+        "approvals",
+        "cashReversals",
+        "reallocations",
+        "entries",
+        "occurrences",
+        "entryHistory",
+        "commitments",
+        "dayProtections",
+        "focusSessions",
+        "reviews",
+        "plannerPrompts",
+        "clients",
+        "agreements",
+        "goalResults",
+        "monthlyTargets",
+        "targetRevisions",
+        "budgetMonths",
+        "incomePlans",
+        "incomeReceipts",
+        "budgetCategories",
+        "allocations",
+        "billRules",
+        "bills",
+        "expenses",
+        "refunds",
+        "reserveSnapshots",
+        "reserveTransfers",
+        "runwayScenarios"
+      ]
+    },
+    "CashReversal": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "const": "expenses"
+            },
+            "before": {
+              "$ref": "#/definitions/Expense"
+            },
+            "after": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Expense"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sourceId": {
+              "$ref": "#/definitions/Id"
+            },
+            "sourceRevision": {
+              "type": "number"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "effectiveDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "after",
+            "before",
+            "createdAt",
+            "deletedAt",
+            "effectiveDate",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "reason",
+            "revision",
+            "source",
+            "sourceId",
+            "sourceRevision",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "const": "incomeReceipts"
+            },
+            "before": {
+              "$ref": "#/definitions/IncomeReceipt"
+            },
+            "after": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/IncomeReceipt"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sourceId": {
+              "$ref": "#/definitions/Id"
+            },
+            "sourceRevision": {
+              "type": "number"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "effectiveDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "after",
+            "before",
+            "createdAt",
+            "deletedAt",
+            "effectiveDate",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "reason",
+            "revision",
+            "source",
+            "sourceId",
+            "sourceRevision",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "const": "refunds"
+            },
+            "before": {
+              "$ref": "#/definitions/Refund"
+            },
+            "after": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Refund"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sourceId": {
+              "$ref": "#/definitions/Id"
+            },
+            "sourceRevision": {
+              "type": "number"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "effectiveDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "after",
+            "before",
+            "createdAt",
+            "deletedAt",
+            "effectiveDate",
+            "id",
+            "lastOpId",
+            "ownerId",
+            "reason",
+            "revision",
+            "source",
+            "sourceId",
+            "sourceRevision",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    "Expense": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "billId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "merchant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "amountCents",
+        "billId",
+        "categoryId",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "merchant",
+        "note",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Cents": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "IncomeReceipt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "planId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "planId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Refund": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "expenseId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "expenseId",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Reallocation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sourceMonth": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "sourceCategoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "destinationMonth": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "destinationCategoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "sourceBefore": {
+          "$ref": "#/definitions/Cents"
+        },
+        "destinationBefore": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "deletedAt",
+        "destinationBefore",
+        "destinationCategoryId",
+        "destinationMonth",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "reason",
+        "revision",
+        "sourceBefore",
+        "sourceCategoryId",
+        "sourceMonth",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Entry": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "pillar": {
+          "$ref": "#/definitions/Pillar"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "task",
+            "appointment",
+            "milestone",
+            "routine",
+            "boundary"
+          ]
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "audit",
+            "pitch",
+            "prototype",
+            "other",
+            null
+          ]
+        },
+        "heavy": {
+          "type": "boolean"
+        },
+        "busy": {
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "timing": {
+          "$ref": "#/definitions/EntryTiming"
+        },
+        "repeat": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/WeeklyRule"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "busy",
+        "createdAt",
+        "deletedAt",
+        "heavy",
+        "id",
+        "kind",
+        "lastOpId",
+        "notes",
+        "ownerId",
+        "pillar",
+        "repeat",
+        "revision",
+        "timing",
+        "title",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Pillar": {
+      "type": "string",
+      "enum": [
+        "lais",
+        "trading",
+        "family",
+        "fitness",
+        "dayJob",
+        "budget"
+      ]
+    },
+    "EntryTiming": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "undated"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "allDay"
+            },
+            "startDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "endDate": {
+              "$ref": "#/definitions/DateKey"
+            }
+          },
+          "required": [
+            "kind",
+            "startDate",
+            "endDate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "timed"
+            },
+            "startDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "startMinute": {
+              "type": "number"
+            },
+            "endDate": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "endMinute": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "startDate",
+            "startMinute",
+            "endDate",
+            "endMinute"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "SAST minutes, 00:00 = 0. 24:00 = 1440 is accepted only as an end."
+    },
+    "WeeklyRule": {
+      "type": "object",
+      "properties": {
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Weekday"
+          }
+        },
+        "until": {
+          "$ref": "#/definitions/DateKey"
+        }
+      },
+      "required": [
+        "weekdays",
+        "until"
+      ],
+      "additionalProperties": false
+    },
+    "Occurrence": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "completedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "mergedIntoId": {
+              "type": "null"
+            },
+            "entryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "originalDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timing": {
+              "$ref": "#/definitions/EntryTiming"
+            },
+            "startDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exception": {
+              "type": "boolean"
+            },
+            "override": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/EntryFields"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "protectedOverrideAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "completedAt",
+            "createdAt",
+            "deletedAt",
+            "endDate",
+            "entryId",
+            "exception",
+            "id",
+            "lastOpId",
+            "mergedIntoId",
+            "originalDate",
+            "override",
+            "ownerId",
+            "protectedOverrideAt",
+            "revision",
+            "startDate",
+            "status",
+            "timing",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "cancelled",
+                "dropped"
+              ]
+            },
+            "completedAt": {
+              "type": "null"
+            },
+            "mergedIntoId": {
+              "type": "null"
+            },
+            "entryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "originalDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timing": {
+              "$ref": "#/definitions/EntryTiming"
+            },
+            "startDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exception": {
+              "type": "boolean"
+            },
+            "override": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/EntryFields"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "protectedOverrideAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "completedAt",
+            "createdAt",
+            "deletedAt",
+            "endDate",
+            "entryId",
+            "exception",
+            "id",
+            "lastOpId",
+            "mergedIntoId",
+            "originalDate",
+            "override",
+            "ownerId",
+            "protectedOverrideAt",
+            "revision",
+            "startDate",
+            "status",
+            "timing",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "merged"
+            },
+            "completedAt": {
+              "type": "null"
+            },
+            "mergedIntoId": {
+              "$ref": "#/definitions/Id"
+            },
+            "entryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "originalDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timing": {
+              "$ref": "#/definitions/EntryTiming"
+            },
+            "startDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exception": {
+              "type": "boolean"
+            },
+            "override": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/EntryFields"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "protectedOverrideAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "completedAt",
+            "createdAt",
+            "deletedAt",
+            "endDate",
+            "entryId",
+            "exception",
+            "id",
+            "lastOpId",
+            "mergedIntoId",
+            "originalDate",
+            "override",
+            "ownerId",
+            "protectedOverrideAt",
+            "revision",
+            "startDate",
+            "status",
+            "timing",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    "EntryFields": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "pillar": {
+          "$ref": "#/definitions/Pillar"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "task",
+            "appointment",
+            "milestone",
+            "routine",
+            "boundary"
+          ]
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "audit",
+            "pitch",
+            "prototype",
+            "other",
+            null
+          ]
+        },
+        "heavy": {
+          "type": "boolean"
+        },
+        "busy": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "notes",
+        "pillar",
+        "kind",
+        "action",
+        "heavy",
+        "busy"
+      ],
+      "additionalProperties": false
+    },
+    "EntryHistory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "entryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "occurrenceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "occurrenceRevision": {
+          "type": "number"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "create",
+            "move",
+            "extend",
+            "edit",
+            "complete",
+            "reopen",
+            "cancel",
+            "triage",
+            "undo",
+            "correct"
+          ]
+        },
+        "scope": {
+          "$ref": "#/definitions/SeriesScope"
+        },
+        "triage": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TriageChoice"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effectiveAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "reversesHistoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OccurrenceSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "$ref": "#/definitions/OccurrenceSnapshot"
+        }
+      },
+      "required": [
+        "after",
+        "before",
+        "createdAt",
+        "deletedAt",
+        "effectiveAt",
+        "entryId",
+        "id",
+        "kind",
+        "lastOpId",
+        "occurrenceId",
+        "occurrenceRevision",
+        "ownerId",
+        "reason",
+        "reversesHistoryId",
+        "revision",
+        "scope",
+        "triage",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "SeriesScope": {
+      "type": "string",
+      "enum": [
+        "one",
+        "fromHere",
+        "series"
+      ]
+    },
+    "TriageChoice": {
+      "type": "string",
+      "enum": [
+        "today",
+        "tomorrow",
+        "nextWeek",
+        "drop",
+        "merge"
+      ]
+    },
+    "OccurrenceSnapshot": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "completedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "mergedIntoId": {
+              "type": "null"
+            },
+            "entryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "originalDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timing": {
+              "$ref": "#/definitions/EntryTiming"
+            },
+            "startDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exception": {
+              "type": "boolean"
+            },
+            "override": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/EntryFields"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "protectedOverrideAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "completedAt",
+            "endDate",
+            "entryId",
+            "exception",
+            "mergedIntoId",
+            "originalDate",
+            "override",
+            "protectedOverrideAt",
+            "startDate",
+            "status",
+            "timing"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "cancelled",
+                "dropped"
+              ]
+            },
+            "completedAt": {
+              "type": "null"
+            },
+            "mergedIntoId": {
+              "type": "null"
+            },
+            "entryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "originalDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timing": {
+              "$ref": "#/definitions/EntryTiming"
+            },
+            "startDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exception": {
+              "type": "boolean"
+            },
+            "override": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/EntryFields"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "protectedOverrideAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "completedAt",
+            "endDate",
+            "entryId",
+            "exception",
+            "mergedIntoId",
+            "originalDate",
+            "override",
+            "protectedOverrideAt",
+            "startDate",
+            "status",
+            "timing"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "merged"
+            },
+            "completedAt": {
+              "type": "null"
+            },
+            "mergedIntoId": {
+              "$ref": "#/definitions/Id"
+            },
+            "entryId": {
+              "$ref": "#/definitions/Id"
+            },
+            "originalDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timing": {
+              "$ref": "#/definitions/EntryTiming"
+            },
+            "startDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "endDate": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exception": {
+              "type": "boolean"
+            },
+            "override": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/EntryFields"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "protectedOverrideAt": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Instant"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "completedAt",
+            "endDate",
+            "entryId",
+            "exception",
+            "mergedIntoId",
+            "originalDate",
+            "override",
+            "protectedOverrideAt",
+            "startDate",
+            "status",
+            "timing"
+          ]
+        }
+      ]
+    },
+    "Commitment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "occurrenceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "committedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "sameDay"
+          ]
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "audit",
+            "pitch",
+            "prototype",
+            "other",
+            null
+          ]
+        },
+        "voidedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "voidReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "basis",
+        "committedAt",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "occurrenceId",
+        "ownerId",
+        "revision",
+        "updatedAt",
+        "voidReason",
+        "voidedAt"
+      ],
+      "additionalProperties": false
+    },
+    "DayProtection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "leave",
+              "recovery",
+              "emergency",
+              "unavailable"
+            ]
+          }
+        },
+        "historicalLight": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "countForMomentumAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "countForMomentumAt",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "historicalLight",
+        "id",
+        "lastOpId",
+        "note",
+        "ownerId",
+        "reasons",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "FocusSession": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "occurrenceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "startedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "enum": [
+            25,
+            50
+          ]
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FocusInterval"
+          }
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "running",
+            "paused",
+            "cancelled",
+            "finished"
+          ]
+        },
+        "endedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "durationMinutes",
+        "endedAt",
+        "id",
+        "intervals",
+        "lastOpId",
+        "occurrenceId",
+        "ownerId",
+        "revision",
+        "startedAt",
+        "state",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "FocusInterval": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "#/definitions/Instant"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "PlannerReview": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "period": {
+          "$ref": "#/definitions/ReviewPeriod"
+        },
+        "startDate": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "endDate": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "draft": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "wins": {
+                  "type": "string"
+                },
+                "budgetVarianceNote": {
+                  "type": "string"
+                },
+                "pillarNotes": {
+                  "type": "object",
+                  "properties": {
+                    "lais": {
+                      "type": "string"
+                    },
+                    "trading": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    },
+                    "fitness": {
+                      "type": "string"
+                    },
+                    "dayJob": {
+                      "type": "string"
+                    },
+                    "budget": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "lais",
+                    "trading",
+                    "family",
+                    "fitness",
+                    "dayJob",
+                    "budget"
+                  ],
+                  "additionalProperties": false
+                },
+                "nextPriorityOccurrenceIds": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/Id"
+                  }
+                },
+                "nextMonthNote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approved": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "$ref": "#/definitions/ReviewContent"
+                },
+                "approvedAt": {
+                  "$ref": "#/definitions/Instant"
+                },
+                "approvalOpId": {
+                  "$ref": "#/definitions/Id"
+                }
+              },
+              "required": [
+                "summary",
+                "approvedAt",
+                "approvalOpId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "approved",
+        "createdAt",
+        "deletedAt",
+        "draft",
+        "endDate",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "period",
+        "revision",
+        "startDate",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewPeriod": {
+      "type": "string",
+      "enum": [
+        "week",
+        "month"
+      ]
+    },
+    "ReviewContent": {
+      "type": "object",
+      "properties": {
+        "wins": {
+          "type": "string"
+        },
+        "budgetVarianceNote": {
+          "type": "string"
+        },
+        "pillarNotes": {
+          "type": "object",
+          "properties": {
+            "lais": {
+              "type": "string"
+            },
+            "trading": {
+              "type": "string"
+            },
+            "family": {
+              "type": "string"
+            },
+            "fitness": {
+              "type": "string"
+            },
+            "dayJob": {
+              "type": "string"
+            },
+            "budget": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "lais",
+            "trading",
+            "family",
+            "fitness",
+            "dayJob",
+            "budget"
+          ],
+          "additionalProperties": false
+        },
+        "nextPriorityOccurrenceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Id"
+          }
+        },
+        "nextMonthNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "wins",
+        "budgetVarianceNote",
+        "pillarNotes",
+        "nextPriorityOccurrenceIds",
+        "nextMonthNote"
+      ],
+      "additionalProperties": false
+    },
+    "PlannerPrompt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "triage",
+            "noGoalTime",
+            "weeklyReview",
+            "monthlyReview"
+          ]
+        },
+        "periodStart": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "firstShownAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "snoozedUntil": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dismissedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "dismissedAt",
+        "firstShownAt",
+        "id",
+        "kind",
+        "lastOpId",
+        "ownerId",
+        "periodStart",
+        "revision",
+        "snoozedUntil",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Client": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "displayName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "displayName",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "description": "Private identity. A client can hold many simultaneous agreements."
+    },
+    "Agreement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "clientId": {
+          "$ref": "#/definitions/Id"
+        },
+        "reference": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "clientId",
+        "createdAt",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "reference",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "GoalResult": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/AgreementEvent"
+        },
+        {
+          "$ref": "#/definitions/ResultCorrection"
+        }
+      ]
+    },
+    "AgreementEvent": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "activate",
+                "reactivate"
+              ]
+            },
+            "rateCents": {
+              "$ref": "#/definitions/Cents"
+            },
+            "signedOn": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "firstPaidOn": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "signedConfirmed": {
+              "type": "boolean",
+              "const": true
+            },
+            "paymentConfirmed": {
+              "type": "boolean",
+              "const": true
+            },
+            "auditOccurrenceId": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "type": "null"
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            },
+            "agreementId": {
+              "$ref": "#/definitions/Id"
+            },
+            "clientId": {
+              "$ref": "#/definitions/Id"
+            },
+            "date": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "sequence": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "agreementId",
+            "auditOccurrenceId",
+            "clientId",
+            "createdAt",
+            "date",
+            "deletedAt",
+            "firstPaidOn",
+            "id",
+            "kind",
+            "lastOpId",
+            "ownerId",
+            "paymentConfirmed",
+            "rateCents",
+            "revision",
+            "sequence",
+            "signedConfirmed",
+            "signedOn",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "rateChange"
+            },
+            "rateCents": {
+              "$ref": "#/definitions/Cents"
+            },
+            "replacementConfirmed": {
+              "type": "boolean",
+              "const": true
+            },
+            "increasePaidOn": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "type": "null"
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            },
+            "agreementId": {
+              "$ref": "#/definitions/Id"
+            },
+            "clientId": {
+              "$ref": "#/definitions/Id"
+            },
+            "date": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "sequence": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "agreementId",
+            "clientId",
+            "createdAt",
+            "date",
+            "deletedAt",
+            "id",
+            "increasePaidOn",
+            "kind",
+            "lastOpId",
+            "ownerId",
+            "rateCents",
+            "replacementConfirmed",
+            "revision",
+            "sequence",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "renew"
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "type": "null"
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            },
+            "agreementId": {
+              "$ref": "#/definitions/Id"
+            },
+            "clientId": {
+              "$ref": "#/definitions/Id"
+            },
+            "date": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "sequence": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "agreementId",
+            "clientId",
+            "createdAt",
+            "date",
+            "deletedAt",
+            "id",
+            "kind",
+            "lastOpId",
+            "ownerId",
+            "revision",
+            "sequence",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "churn"
+            },
+            "id": {
+              "$ref": "#/definitions/Id"
+            },
+            "ownerId": {
+              "$ref": "#/definitions/OwnerId"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "createdAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "updatedAt": {
+              "$ref": "#/definitions/Instant"
+            },
+            "deletedAt": {
+              "type": "null"
+            },
+            "lastOpId": {
+              "$ref": "#/definitions/Id"
+            },
+            "agreementId": {
+              "$ref": "#/definitions/Id"
+            },
+            "clientId": {
+              "$ref": "#/definitions/Id"
+            },
+            "date": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "sequence": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "agreementId",
+            "clientId",
+            "createdAt",
+            "date",
+            "deletedAt",
+            "id",
+            "kind",
+            "lastOpId",
+            "ownerId",
+            "revision",
+            "sequence",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    "ResultCorrection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "type": "null"
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "agreementId": {
+          "$ref": "#/definitions/Id"
+        },
+        "clientId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "sequence": {
+          "type": "number"
+        },
+        "kind": {
+          "type": "string",
+          "const": "correct"
+        },
+        "originalResultId": {
+          "$ref": "#/definitions/Id"
+        },
+        "previousCorrectionId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "replacement": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AgreementFact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "agreementId",
+        "clientId",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "kind",
+        "lastOpId",
+        "originalResultId",
+        "ownerId",
+        "previousCorrectionId",
+        "reason",
+        "replacement",
+        "revision",
+        "sequence",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "description": "An amendment retains the agreement and client of the original. Null replacement voids the fact."
+    },
+    "AgreementFact": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "activate",
+                "reactivate"
+              ]
+            },
+            "rateCents": {
+              "$ref": "#/definitions/Cents"
+            },
+            "signedOn": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "firstPaidOn": {
+              "$ref": "#/definitions/DateKey"
+            },
+            "signedConfirmed": {
+              "type": "boolean",
+              "const": true
+            },
+            "paymentConfirmed": {
+              "type": "boolean",
+              "const": true
+            },
+            "auditOccurrenceId": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "rateCents",
+            "signedOn",
+            "firstPaidOn",
+            "signedConfirmed",
+            "paymentConfirmed",
+            "auditOccurrenceId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "rateChange"
+            },
+            "rateCents": {
+              "$ref": "#/definitions/Cents"
+            },
+            "replacementConfirmed": {
+              "type": "boolean",
+              "const": true
+            },
+            "increasePaidOn": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/DateKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "rateCents",
+            "replacementConfirmed",
+            "increasePaidOn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "renew"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "churn"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "MonthlyTarget": {
+      "type": "object",
+      "properties": {
+        "mrrCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "clients": {
+          "type": "number"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "theme": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WeeklyCheckpoint"
+          }
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "baseline": {
+          "type": "object",
+          "properties": {
+            "mrrCents": {
+              "$ref": "#/definitions/Cents"
+            },
+            "clients": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "mrrCents",
+            "clients"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "baseline",
+        "checkpoints",
+        "clients",
+        "createdAt",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "locked",
+        "month",
+        "mrrCents",
+        "ownerId",
+        "priority",
+        "revision",
+        "theme",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "WeeklyCheckpoint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "label": {
+          "type": "string"
+        },
+        "plannedAudits": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TargetLevels"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "label",
+        "plannedAudits",
+        "expected"
+      ],
+      "additionalProperties": false
+    },
+    "TargetLevels": {
+      "type": "object",
+      "properties": {
+        "mrrCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "clients": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mrrCents",
+        "clients"
+      ],
+      "additionalProperties": false
+    },
+    "TargetRevision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "type": "null"
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "targetId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "resultingRevision": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "approvedReforecast",
+            "restore"
+          ]
+        },
+        "approvedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TargetPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TargetPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "after",
+        "approvedAt",
+        "before",
+        "createdAt",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "month",
+        "ownerId",
+        "reason",
+        "resultingRevision",
+        "revision",
+        "source",
+        "targetId",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "TargetPlan": {
+      "type": "object",
+      "properties": {
+        "mrrCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "clients": {
+          "type": "number"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "theme": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WeeklyCheckpoint"
+          }
+        }
+      },
+      "required": [
+        "checkpoints",
+        "clients",
+        "locked",
+        "mrrCents",
+        "priority",
+        "theme"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetMonth": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "openingCashCents": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Cents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "earmarkedCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "drawEnabled": {
+          "type": "boolean"
+        },
+        "essentialsReviewed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "drawEnabled",
+        "earmarkedCents",
+        "essentialsReviewed",
+        "id",
+        "lastOpId",
+        "month",
+        "openingCashCents",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "description": "Private monthly inputs. Null means unknown, including household cash at opening."
+    },
+    "IncomePlan": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "source": {
+          "$ref": "#/definitions/IncomeSource"
+        },
+        "expectedCents": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Cents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recurringConfirmed": {
+          "type": "boolean"
+        },
+        "nominalDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "overrideDate": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DateKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minuteOfDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "expectedCents",
+        "id",
+        "lastOpId",
+        "minuteOfDay",
+        "month",
+        "nominalDay",
+        "overrideDate",
+        "ownerId",
+        "recurringConfirmed",
+        "revision",
+        "source",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "IncomeSource": {
+      "type": "string",
+      "enum": [
+        "ownerSalary",
+        "partnerSalary",
+        "laisDraw"
+      ]
+    },
+    "BudgetCategory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "group": {
+          "$ref": "#/definitions/BudgetGroup"
+        },
+        "label": {
+          "type": "string"
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "archived",
+        "createdAt",
+        "deletedAt",
+        "group",
+        "id",
+        "label",
+        "lastOpId",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetGroup": {
+      "type": "string",
+      "enum": [
+        "fixedEssentials",
+        "debtSavings",
+        "variable"
+      ]
+    },
+    "Allocation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "essentialCents": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Cents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rollover": {
+          "type": "boolean"
+        },
+        "rolloverOverrides": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "deletedAt",
+        "essentialCents",
+        "id",
+        "lastOpId",
+        "month",
+        "ownerId",
+        "revision",
+        "rollover",
+        "rolloverOverrides",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "BillRule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "firstMonth": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "lastMonth": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "nominalDay": {
+          "type": "number"
+        },
+        "minuteOfDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "deletedAt",
+        "firstMonth",
+        "id",
+        "label",
+        "lastMonth",
+        "lastOpId",
+        "minuteOfDay",
+        "nominalDay",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Bill": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "ruleId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/Id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "dueDate": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DateKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minuteOfDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "overridden": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "deletedAt",
+        "dueDate",
+        "id",
+        "label",
+        "lastOpId",
+        "minuteOfDay",
+        "month",
+        "overridden",
+        "ownerId",
+        "revision",
+        "ruleId",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "ReserveSnapshot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        }
+      },
+      "required": [
+        "amountCents",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "ReserveTransfer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "date": {
+          "$ref": "#/definitions/DateKey"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "toReserve",
+            "fromReserve"
+          ]
+        },
+        "amountCents": {
+          "$ref": "#/definitions/Cents"
+        },
+        "categoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reversesId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "amountCents",
+        "categoryId",
+        "createdAt",
+        "date",
+        "deletedAt",
+        "direction",
+        "id",
+        "lastOpId",
+        "ownerId",
+        "reversesId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "RunwayScenario": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/OwnerId"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Instant"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastOpId": {
+          "$ref": "#/definitions/Id"
+        },
+        "month": {
+          "$ref": "#/definitions/MonthKey"
+        },
+        "label": {
+          "type": "string"
+        },
+        "draw": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "const": "exclude"
+                }
+              },
+              "required": [
+                "mode"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "const": "sustainable"
+                },
+                "netCents": {
+                  "$ref": "#/definitions/Cents"
+                }
+              },
+              "required": [
+                "mode",
+                "netCents"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "createdAt",
+        "deletedAt",
+        "draw",
+        "id",
+        "label",
+        "lastOpId",
+        "month",
+        "ownerId",
+        "revision",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

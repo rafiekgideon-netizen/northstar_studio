@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "lib": ["ES2023","DOM","DOM.Iterable"], "types": ["node"],
+    "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true, "noImplicitOverride": true, "noUnusedLocals": true,
+    "noUnusedParameters": true, "verbatimModuleSyntax": true,
+    "rootDir": ".", "outDir": "dist", "skipLibCheck": false
+  },
+  "include": ["src/types/**/*.ts", "src/db/**/*.ts", "src/contract/**/*.ts", "tests/**/*.ts"]
+}

@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private owner profile, live timezone, and planner preferences isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"]
+        },
+        "haptics": {
+          "type": "boolean"
+        },
+        "timeZone": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "syncRevision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "theme", "haptics", "timeZone", "syncRevision", "createdAt", "updatedAt"]
+    },
+    "PlannerItem": {
+      "title": "Planner Record Item",
+      "description": "Single normalized planner record stored in an owner-scoped subcollection for cross-device sync.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collectionKey": {
+          "type": "string",
+          "enum": [
+            "entries",
+            "occurrences",
+            "entryHistory",
+            "commitments",
+            "dayProtections",
+            "focusSessions",
+            "reviews",
+            "plannerPrompts",
+            "clients",
+            "agreements",
+            "goalResults",
+            "monthlyTargets",
+            "targetRevisions",
+            "boardItems",
+            "approvals",
+            "budgetMonths",
+            "incomePlans",
+            "incomeReceipts",
+            "budgetCategories",
+            "allocations",
+            "billRules",
+            "bills",
+            "expenses",
+            "refunds",
+            "reserveSnapshots",
+            "reserveTransfers",
+            "runwayScenarios"
+          ]
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-:.]+$"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "collectionKey", "itemId", "payload", "deleted", "revision", "updatedAt"]
+    },
+    "PlannerStateSection": {
+      "title": "Planner State Section",
+      "description": "Compact auxiliary planner state such as finance opening balance, layouts, or review plans.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sectionKey": {
+          "type": "string",
+          "enum": ["finance", "layouts", "reviewPlans", "budgetMeta"]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "revision": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "sectionKey", "payload", "revision", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profile, PII email, preferences, and sync revision counter."
+    },
+    "/users/{userId}/items/{docId}": {
+      "schema": { "$ref": "#/entities/PlannerItem" },
+      "description": "Owner-isolated synced planner records across schedule, goals, clients, budget, and board metadata."
+    },
+    "/users/{userId}/sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/PlannerStateSection" },
+      "description": "Owner-isolated compact state sections (finance, layouts, reviewPlans, budgetMeta)."
+    }
+  }
+}

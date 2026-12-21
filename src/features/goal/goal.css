@@ -1,0 +1,596 @@
+/* The annual instrument and the dated ledger share the same reading column. */
+.ng-root {
+  --ng-chart-height: clamp(8rem, 13vw, 11rem);
+  --ng-line: 1px solid var(--color-line);
+  container: goal / inline-size;
+}
+.ng-heading,
+.ng-momentum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ng-heading .ng-caption {
+  margin-top: 4px;
+  font: var(--metric);
+}
+.ng-caption {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+.ng-flex {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ng-flex > *,
+.ng-form > *,
+.ng-fields > *,
+.ng-split > * {
+  min-width: 0;
+}
+.ng-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+.ng-hero {
+  container: ng-hero / inline-size;
+  display: grid;
+  align-content: space-between;
+  gap: var(--gap);
+}
+.ng-totals {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ng-totals > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ng-totals > div + div {
+  text-align: right;
+  margin-left: auto;
+}
+.ng-totals h2,
+.ng-totals small {
+  font: var(--metric);
+  color: var(--color-secondary);
+  letter-spacing: 0;
+}
+.ng-totals h2 {
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.ng-totals .ng-brand {
+  color: var(--color-star);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ng-totals strong,
+.ng-pace-figure {
+  font: var(--readout);
+  letter-spacing: 0;
+}
+.ng-totals strong span,
+.ng-totals small,
+.ng-pace-figure small {
+  color: var(--color-muted);
+}
+.ng-ticks {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  text-align: center;
+  font: var(--metric);
+  color: var(--color-muted);
+  margin-bottom: -8px;
+}
+.ng-hero .power-rack {
+  height: clamp(44px, 16cqi, 72px);
+}
+.ng-scale,
+.ng-under > strong {
+  display: block;
+  margin-bottom: 8px;
+  font: var(--metric);
+  color: var(--color-secondary);
+}
+.ng-under > strong {
+  color: var(--color-ink);
+}
+.ng-momentum {
+  padding-top: 12px;
+  border-top: var(--ng-line);
+  color: var(--color-secondary);
+  font-size: 0.875rem;
+}
+.ng-momentum b {
+  color: var(--color-ink);
+}
+.ng-pace {
+  display: grid;
+  gap: 8px;
+  align-content: space-between;
+}
+.ng-pace-figure small {
+  font: 400 1rem/1.43 var(--font-sans);
+}
+.ng-gap {
+  display: grid;
+  gap: 8px;
+}
+.ng-gap:first-child {
+  padding-bottom: 12px;
+  border-bottom: var(--ng-line);
+}
+.ng-gap h2 {
+  font: var(--key-label);
+  letter-spacing: 0;
+}
+.ng-annual {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: var(--ng-line);
+}
+.ng-annual > div:first-child {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.ng-annual > div:first-child > :first-child {
+  color: var(--color-ink);
+  font: var(--key-label);
+}
+
+/* Keep the selected key neutral, even over paid data. */
+.ng-seg {
+  display: flex;
+  flex-wrap: wrap;
+  padding: var(--inset);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-key);
+  background: var(--color-surface-2);
+  max-width: 100%;
+}
+.ng-seg button {
+  flex: auto;
+  padding: 8px 12px;
+  min-height: var(--hit);
+  border: 1px solid transparent;
+  border-radius: var(--radius-detail);
+  color: var(--color-secondary);
+}
+.ng-seg button[aria-pressed='true'] {
+  background: var(--color-selected);
+  color: var(--color-ink);
+  font-weight: 700;
+  border-color: var(--color-control);
+  box-shadow: var(--edge-lit);
+}
+.ng-seg button:focus-visible,
+.ng-chart button:focus-visible {
+  z-index: auto;
+  outline-offset: -3px;
+}
+.ng-ledger {
+  container: ng-ledger / inline-size;
+}
+.ng-ledger-heading {
+  margin-bottom: 4px;
+}
+.ng-tabs button {
+  padding-inline: 4px;
+  flex: 1 1 5.5rem;
+}
+.ng-tabs span {
+  font: var(--metric);
+}
+.ng-records {
+  margin-top: var(--gap);
+  padding-block: 4px;
+}
+.ng-records,
+.res-panel .res-list {
+  max-height: max(25rem, 52vh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-control) transparent;
+}
+.ng-records .res-row {
+  padding-block: 8px;
+}
+.ng-event {
+  padding-top: 12px;
+  border-bottom: var(--ng-line);
+}
+.ng-planned .ng-event {
+  border-bottom-style: dashed;
+}
+.ng-blank,
+.ng-records > .ng-caption {
+  padding-block: 12px;
+}
+.ng-blank {
+  color: var(--color-secondary);
+}
+
+/* Plot zero and the upper bound on a non-scrolling axis.
+   The graph scrolls locally; future columns have targets only. */
+.ng-trajectory {
+  --ng-actual: var(--color-star);
+  container: ng-trajectory / inline-size;
+}
+.ng-trajectory[data-metric='Clients'] {
+  --ng-actual: var(--color-ink);
+}
+.ng-keys {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ng-chart-tools {
+  margin-block: 8px;
+}
+.ng-stepper {
+  display: flex;
+  margin-left: auto;
+}
+.ng-keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ng-keys span::before {
+  content: '';
+  width: 18px;
+  border-top: 2px solid var(--ng-actual);
+}
+.ng-keys span + span::before {
+  border-top: 2px dashed var(--color-muted);
+}
+.ng-plot {
+  display: grid;
+  grid-template-columns: fit-content(32%) minmax(0, 1fr);
+  gap: 8px;
+}
+.ng-axis {
+  display: grid;
+  justify-items: end;
+  align-content: space-between;
+  padding-block: calc(var(--ng-chart-height) * 0.09 - 0.625rem) calc(var(--ng-chart-height) * 0.06 - 0.625rem);
+  height: var(--ng-chart-height);
+  color: var(--color-muted);
+  font: var(--metric);
+}
+.ng-scroll {
+  container: ng-track / inline-size;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--color-control) transparent;
+  scrollbar-width: thin;
+}
+.ng-chart {
+  position: relative;
+  width: calc(1200% / var(--visible-columns, 1));
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.ng-chart svg {
+  width: 100%;
+  height: var(--ng-chart-height);
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+}
+.ng-chart button {
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-bottom: 2px solid transparent;
+  color: var(--color-muted);
+  padding: 0 0 8px;
+  font: var(--metric);
+}
+.ng-chart button:enabled:active {
+  transform: none;
+}
+.ng-chart b {
+  color: var(--color-secondary);
+  font-weight: 500;
+  margin-top: 8px;
+}
+.ng-chart button[aria-pressed='true'] {
+  background: var(--color-selected);
+  border-bottom-color: var(--color-ink);
+  color: var(--color-ink);
+}
+.ng-chart button[aria-pressed='true'] b {
+  color: inherit;
+}
+.ng-dots {
+  height: var(--ng-chart-height);
+  position: relative;
+  flex-shrink: 0;
+}
+.ng-dots i {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-muted);
+}
+.ng-dots i + i {
+  background: var(--ng-actual);
+  border-color: var(--color-surface-1);
+  border-radius: 50%;
+}
+.ng-dots i.ng-end {
+  width: 12px;
+  height: 12px;
+}
+.ng-month {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: var(--ng-line);
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ng-month h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ng-fixed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-muted);
+  font: 400 0.875rem/1.43 var(--font-sans);
+  letter-spacing: 0;
+}
+.ng-month strong {
+  display: block;
+  font-size: 1rem;
+  margin-block: 4px;
+}
+.ng-month-numbers {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ng-month-numbers strong {
+  margin: 0;
+}
+.ng-month .ng-details {
+  color: var(--color-secondary);
+}
+.ng-month .ng-details p {
+  border-top: var(--ng-line);
+  padding-block: 8px;
+}
+
+/* Forecast, revision history and checkpoints read as ruled sections. */
+.ng-details summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.ng-details summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--color-muted);
+  font: 500 1rem var(--font-mono);
+}
+.ng-details[open] > summary::after {
+  content: '−';
+}
+.ng-details summary::-webkit-details-marker {
+  display: none;
+}
+.ng-form {
+  container: ng-form / inline-size;
+}
+.ng-form p {
+  color: var(--color-secondary);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+.ng-form p.error {
+  color: var(--color-negative);
+}
+.ng-form .ng-caption {
+  color: var(--color-muted);
+}
+.ng-form .ng-details,
+.ng-box {
+  border-top: 1px solid var(--color-line);
+}
+.ng-box {
+  padding-top: 12px;
+}
+.ng-box > p,
+.ng-box > .btn,
+.ng-details > p,
+.ng-form h3 + p {
+  margin-top: 8px;
+}
+.ng-fields {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+.ng-box small {
+  color: var(--color-muted);
+}
+.ng-estimate .mono {
+  margin-inline-start: auto;
+  text-align: end;
+}
+.ng-estimate strong.mono {
+  color: var(--color-ink);
+}
+.ng-estimate .ng-caption {
+  margin-top: 4px;
+}
+.ng-box.ng-change p:last-child {
+  color: var(--color-ink);
+}
+.ng-check {
+  cursor: pointer;
+  min-height: var(--hit);
+}
+.ng-details .ng-box {
+  margin-top: 8px;
+  padding-block: 4px;
+}
+.ng-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ng-buttons > button {
+  flex: auto;
+  white-space: normal;
+}
+@media (hover: hover) {
+  .ng-chart button:not([aria-pressed='true']):hover,
+  .ng-seg button:not([aria-pressed='true']):hover {
+    background-color: var(--color-surface-3);
+    color: var(--color-ink);
+  }
+}
+@container goal (min-width: 50rem) {
+  .ng-split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ng-hero,
+  .ng-pace {
+    align-self: stretch;
+  }
+  .ng-pace {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ng-ledger {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+@container goal (max-width: 20rem) {
+  .ng-heading > div {
+    display: contents;
+  }
+  .ng-heading .ng-caption {
+    order: 3;
+    width: 100%;
+  }
+}
+/* Centre the chosen month between full neighbours at every zoom level. */
+@container ng-track (min-width: 11rem) {
+  .ng-chart {
+    --visible-columns: 3;
+  }
+}
+@container ng-track (min-width: 18rem) {
+  .ng-chart {
+    --visible-columns: 5;
+  }
+}
+@container ng-track (min-width: 26rem) {
+  .ng-chart {
+    --visible-columns: 7;
+  }
+}
+@container ng-track (min-width: 34rem) {
+  .ng-chart {
+    --visible-columns: 9;
+  }
+}
+@container ng-track (min-width: 49rem) {
+  .ng-chart {
+    --visible-columns: 12;
+  }
+}
+@container ng-trajectory (min-width: 54rem) {
+  .ng-stepper {
+    display: none;
+  }
+}
+@container ng-trajectory (min-width: 40rem) {
+  .ng-month {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  }
+}
+@container ng-hero (min-width: 18rem) {
+  .ng-scale-compact {
+    display: none;
+  }
+}
+@container ng-hero (width < 18rem) {
+  .ng-ticks {
+    display: none;
+  }
+}
+@container ng-hero (max-width: 17rem) {
+  .ng-totals {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+  }
+  .ng-totals > div + div {
+    text-align: left;
+    margin-left: 0;
+  }
+}
+@container ng-ledger (max-width: 25rem) {
+  .ng-tabs span {
+    display: none;
+  }
+  .ng-tabs button {
+    font-size: 0.875rem;
+  }
+}
+@container ng-ledger (max-width: 17rem) {
+  .ng-tabs button {
+    flex-basis: 100%;
+  }
+}
+@container ng-form (min-width: 22rem) {
+  .ng-change {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ng-change h3 {
+    grid-row: span 2;
+  }
+  .ng-change p {
+    grid-column: 2;
+    text-align: right;
+    margin-top: 0;
+  }
+}
+
+.ng-records, .res-panel .res-list { scroll-padding-block: var(--gap); }
+.ng-records .res-row { min-block-size: var(--hit); border-radius: var(--radius-detail); }
+.ng-records .res-row:focus-visible { outline-offset: -3px; }
+.ng-records .res-amount { text-align: end; font-variant-numeric: tabular-nums; }
+.ng-records .res-name { overflow-wrap: anywhere; min-inline-size: 0; }
+.ng-tabs button[aria-pressed='true'] { font-weight: 700; border-color: var(--color-control); }
